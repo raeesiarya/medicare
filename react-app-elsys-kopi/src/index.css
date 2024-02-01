@@ -1,0 +1,97 @@
+:root {
+  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  color-scheme: light dark;
+  color: rgba(255, 255, 255, 0.87);
+  background-color: #242424;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  font-weight: 500;
+  color: #213547;
+  text-decoration: inherit;
+  transition: 0.25s;
+}
+
+a:hover {
+  color: #2FB69F;
+  transition: 0.25s;
+}
+
+body {
+  margin: 0;
+  display: flex;
+  /*place-items: center;*/
+  min-width: 320px;
+  width: 100vw;
+  min-height: 100vh;
+}
+
+p {
+  font-size: 1.2em;
+  color: #213547;
+}
+
+h1 {
+  font-size: 3.6em;
+  line-height: 1.1;
+}
+
+h2 {
+  padding-top: 4vh;
+  font-size: 0.9em;
+  line-height: 1.1;
+  text-transform: uppercase;
+  color: #2FB69F;
+}
+
+h3 {
+  font-size: 2.3em;
+  font-weight: 300;
+  line-height: 0.1;
+}
+
+button {
+  border-radius: 100px;
+  border: 1px solid;
+  padding: 0.6em 1.2em;
+  font-size: 1.2em;
+  font-weight: 300;
+  font-family: inherit;
+  background-color: transparent;
+  cursor: pointer;
+  transition: 0.25s;
+
+}
+
+button:hover {
+  border-color: #2FB69F;
+  color: #2FB69F;
+}
+
+button:focus,
+button:focus-visible {
+  outline: 0px auto -webkit-focus-ring-color;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    color: #213547;
+    background-color: #ffffff;
+  }
+
+  a:hover {
+    color: #2FB69F;
+  }
+
+  button {
+    background-color: transparent;
+  }
+}

@@ -1,0 +1,111 @@
+html {
+  scroll-behavior: smooth;
+}
+
+#root {
+  max-width: 100vw;
+  margin: 0 auto;
+  text-align: center;
+}
+
+h1 {
+  padding-top: 15vh;
+}
+
+.topBelowText {
+  padding-bottom: 10vh;
+}
+
+.headerHolder {
+  display: flex;
+  justify-content: center;
+}
+
+.header {
+  align-self: center;
+  min-width: 300px;
+  width: 70vw;
+  height: 70px;
+  display: flex;
+  justify-content: space-evenly;
+  text-align: center;
+  padding-top: 1.5em;
+  /*border: 1px solid;*/
+  border-top: #2FB69F;
+  border-bottom-left-radius: 100px;
+  border-bottom-right-radius: 100px;
+  /*border-color: #2FB69F;*/
+  box-shadow: 5px 5px 10px #2FB69F;
+}
+
+.headerLink {
+  padding-top: 10px;
+  font-size: 1.1em;
+}
+
+.logo {
+  height: 3em;
+  will-change: filter;
+  transition: filter 300ms;
+  animation: logo-spin1 0.15s linear forwards;
+}
+
+.logo:hover {
+  filter: drop-shadow(0 0 2em #2FB69F);
+  animation: logo-spin 0.15s linear forwards;
+}
+
+@keyframes logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(10deg)
+  }
+}
+
+@keyframes logo-spin1 {
+  from {
+    transform: rotate(10deg);
+  }
+
+  to {
+    transform: rotate(0deg)
+  }
+}
+
+@media (min-width: 981px) {
+  .siteHolder {
+    padding-left: 10vw;
+    padding-right: 10vw;
+  }
+}
+
+@media (max-width: 980px) {
+  .siteHolder {
+    padding-left: 5vw;
+    padding-right: 5vw;
+  }
+}
+
+.Intro {
+  margin-top: -5vh;
+  width: 100vw;
+  height: 110vh;
+  background-image: url(./assets/top-bakgrunn-1.jpg);
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+#Dashboard {
+  height: 100vh;
+}
+
+#Status {
+  height: 100vh;
+}
+
+.Samarbeid {
+  height: 100vh;
+}
