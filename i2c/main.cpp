@@ -1,37 +1,48 @@
-// SOURCE: https://www.kernel.org/doc/Documentation/i2c/dev-interface */
-#include <linux/i2c-dev.h>
-#include <i2c/smbus.h>
 
-int file;
-int adapter_nr = 2;
-char filename[20];
-snprintf(filename, 19, "/dev/i2c-%d", adapter_nr);
-file = open(filename, O_RDWR);
-if (file < 0)
+#include <unistd.h>        //Needed for I2C port
+#include <fcntl.h>         //Needed for I2C port
+#include <sys/ioctl.h>     //Needed for I2C port
+#include <linux/i2c-dev.h> //Needed for I2C port
+
+int file_i2c;
+int length;
+unsigned char buffer[60] = {0};
+
+//----- OPEN THE I2C BUS -----
+char *filename = (char *)"/dev/i2c-1";
+if ((file_i2c = open(filename, O_RDWR)) < 0)
 {
-    exit(1);
+    // ERROR HANDLING: you can check errno to see what went wrong
+    printf("Failed to open the i2c bus");
+    return;
 }
-int addr = 0xEC;
-if (ioctl(file, I2C_SLAVE, addr) < 0)
+
+int addr = 0xEC; //<<<<<The I2C address of the slave
+if (ioctl(file_i2c, I2C_SLAVE, addr) < 0)
 {
-    exit(1);
+    printf("Failed to acquire bus access and/or talk to slave.\n");
+    // ERROR HANDLING; you can check errno to see what went wrong
+    return;
 }
-__u8 reg = 0x10;
-__s32 res;
-char buf[10];
-res = i2c_smbus_read_word_data(file, reg);
-if (res < 0)
+
+//----- READ BYTES -----
+length = 4;                                   //<<< Number of bytes to read
+if (read(file_i2c, buffer, length) != length) // read() returns the number of bytes actually read, if it doesn't match then an error occurred (e.g. no response from the device)
 {
-    /* ERROR HANDLING: i2c transaction failed */
+    // ERROR HANDLING: i2c transaction failed
+    printf("Failed to read from the i2c bus.\n");
 }
 else
 {
-    /* res contains the read word */
+    printf("Data read: %s\n", buffer);
 }
-buf[0] = reg;
-buf[1] = 0x43;
-buf[2] = 0x65;
-if (write(file, buf, 3) != 3)
+
+//----- WRITE BYTES -----
+buffer[0] = 0x01;
+buffer[1] = 0x02;
+length = 2;                                    //<<< Number of bytes to write
+if (write(file_i2c, buffer, length) != length) // write() returns the number of bytes actually written, if it doesn't match then an error occurred (e.g. no response from the device)
 {
     /* ERROR HANDLING: i2c transaction failed */
+    printf("Failed to write to the i2c bus.\n");
 }
