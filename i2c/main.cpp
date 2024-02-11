@@ -11,7 +11,7 @@ if (file < 0)
 {
     exit(1);
 }
-int addr = 0x40;
+int addr = 0xEC;
 if (ioctl(file, I2C_SLAVE, addr) < 0)
 {
     exit(1);
