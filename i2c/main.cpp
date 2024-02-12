@@ -151,7 +151,7 @@ int main(int argc, char **argv)
         }
         else
         {
-            printf("Register %d: %d (%x)\n", reg, (int)value, (int)value);
+            printf("Register %d: %d (0x%x)\n", reg, (int)value, (int)value);
         }
     }
     else if (argc > 4 && !strcmp(argv[1], "w"))
@@ -165,7 +165,7 @@ int main(int argc, char **argv)
         }
         else
         {
-            printf("Set register %x: %d (%x)\n", reg, value, value);
+            printf("Set register %x: %d (0x%x)\n", reg, value, value);
         }
     }
     else
