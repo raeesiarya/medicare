@@ -156,7 +156,7 @@ int main(void)
 
     while (1)
     {
-        user_delay_ms(meas_period); /* Delay till the measurement is ready */
+        delay_ms(meas_period); /* Delay till the measurement is ready */
 
         rslt = bme680_get_sensor_data(&data, &sensor);
 
