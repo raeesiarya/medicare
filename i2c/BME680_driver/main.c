@@ -108,7 +108,7 @@ int main(void)
 {
     struct bme680_dev sensor;
 
-    sensor.dev_id = BME680_I2C_ADDR_PRIMARY;
+    sensor.dev_id = BME680_I2C_ADDR_SECONDARY;
     sensor.intf = BME680_I2C_INTF;
     sensor.read = i2c_read;
     sensor.write = i2c_write;
