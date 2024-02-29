@@ -99,98 +99,24 @@ int8_t i2c_write(uint8_t dev_id, uint8_t reg_addr, uint8_t data)
 
 int8_t i2c_write_bulk(uint8_t dev_id, uint8_t reg_addr, uint8_t *data, uint16_t len)
 {
-    int i2c_file;
-    if ((i2c_file = open(I2C_FILE_NAME, O_RDWR)) < 0)
+    int err = 0;
+    for (int i = 0; i < len; ++i)
     {
-        perror("Unable to open i2c control file");
-        exit(1);
-    }
-    unsigned char outbuf[len + 1];
-    struct i2c_rdwr_ioctl_data packets;
-    struct i2c_msg messages[len + 1];
-
-    messages[0].addr = dev_id;
-    messages[0].flags = 0;
-    messages[0].len = sizeof(outbuf);
-    messages[0].buf = outbuf;
-
-    /* The first byte indicates which register we'll write */
-    outbuf[0] = reg_addr;
-
-    /*
-     * The second byte indicates the value to write.  Note that for many
-     * devices, we can write multiple, sequential registers at once by
-     * simply making outbuf bigger.
-     */
-    for (int i = 1; i < len + 1; ++i)
-    {
-        outbuf[i] = data[i];
+        err = i2c_read(dev_id, reg_addr, data + i);
     }
 
-    /* Transfer the i2c packets to the kernel and verify it worked */
-    packets.msgs = messages;
-    packets.nmsgs = len + 1;
-    if (ioctl(i2c_file, I2C_RDWR, &packets) < 0)
-    {
-        perror("Unable to send data");
-        return -1;
-    }
-    close(i2c_file);
-
-    return 0;
+    return err;
 }
 
 int8_t i2c_read_bulk(uint8_t dev_id, uint8_t reg_addr, uint8_t *data, uint16_t len)
 {
-    int i2c_file;
-    if ((i2c_file = open(I2C_FILE_NAME, O_RDWR)) < 0)
-    {
-        perror("Unable to open i2c control file");
-        exit(1);
-    }
-
-    uint8_t outbuf;
-    uint8_t *inbuf = malloc(len);
-    struct i2c_rdwr_ioctl_data packets;
-    struct i2c_msg messages[len + 1];
-
-    /*
-     * In order to read a register, we first do a "dummy write" by writing
-     * 0 bytes to the register we want to read from.  This is similar to
-     * the packet in set_i2c_register, except it's 1 byte rather than 2.
-     */
-    outbuf = reg_addr;
-    messages[0].addr = dev_id;
-    messages[0].flags = 0;
-    messages[0].len = sizeof(outbuf);
-    messages[0].buf = &outbuf;
-
-    /* The data will get returned in this structure */
-
-    for (int i = 1; i < len + 1; ++i)
-    {
-        messages[i].addr = dev_id;
-        messages[i].flags = I2C_M_RD /* | I2C_M_NOSTART*/;
-        messages[i].len = sizeof(uint8_t);
-        messages[i].buf = inbuf - 1 + i;
-    }
-
-    /* Send the request to the kernel and get the result back */
-    packets.msgs = messages;
-    packets.nmsgs = len + 1;
-    if (ioctl(i2c_file, I2C_RDWR, &packets) < 0)
-    {
-        perror("Unable to send data");
-        return -1;
-    }
+    int err = 0;
     for (int i = 0; i < len; ++i)
     {
-        data[i] = inbuf[i];
+        err = i2c_write(dev_id, reg_addr, data[i]);
     }
 
-    close(i2c_file);
-
-    return 0;
+    return err;
 }
 
 void delay_ms(uint32_t period)
