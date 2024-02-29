@@ -12,7 +12,7 @@
 
 #define I2C_FILE_NAME "/dev/i2c-1"
 
-int8_t i2c_read(uint8_t dev_id, uint8_t reg_addr, uint8_t *data, uint16_t len)
+int8_t i2c_read(uint8_t dev_id, uint8_t reg_addr, uint8_t *data)
 {
     int i2c_file;
     if ((i2c_file = open(I2C_FILE_NAME, O_RDWR)) < 0)
@@ -48,7 +48,7 @@ int8_t i2c_read(uint8_t dev_id, uint8_t reg_addr, uint8_t *data, uint16_t len)
     if (ioctl(i2c_file, I2C_RDWR, &packets) < 0)
     {
         perror("Unable to send data");
-        return 1;
+        return -1;
     }
     *data = inbuf;
 
@@ -57,7 +57,7 @@ int8_t i2c_read(uint8_t dev_id, uint8_t reg_addr, uint8_t *data, uint16_t len)
     return 0;
 }
 
-int8_t i2c_write(uint8_t dev_id, uint8_t reg_addr, uint8_t *data, uint16_t len)
+int8_t i2c_write(uint8_t dev_id, uint8_t reg_addr, uint8_t data)
 {
     int i2c_file;
     if ((i2c_file = open(I2C_FILE_NAME, O_RDWR)) < 0)
@@ -82,7 +82,7 @@ int8_t i2c_write(uint8_t dev_id, uint8_t reg_addr, uint8_t *data, uint16_t len)
      * devices, we can write multiple, sequential registers at once by
      * simply making outbuf bigger.
      */
-    outbuf[1] = *data;
+    outbuf[1] = data;
 
     /* Transfer the i2c packets to the kernel and verify it worked */
     packets.msgs = messages;
@@ -90,11 +90,33 @@ int8_t i2c_write(uint8_t dev_id, uint8_t reg_addr, uint8_t *data, uint16_t len)
     if (ioctl(i2c_file, I2C_RDWR, &packets) < 0)
     {
         perror("Unable to send data");
-        return 1;
+        return -1;
     }
     close(i2c_file);
 
     return 0;
+}
+
+int8_t i2c_write_bulk(uint8_t dev_id, uint8_t reg_addr, uint8_t *data, uint16_t len)
+{
+    int err = 0;
+    for (int i = 0; i < len; ++i)
+    {
+        err = i2c_read(dev_id, reg_addr, data + i);
+    }
+
+    return err;
+}
+
+int8_t i2c_read_bulk(uint8_t dev_id, uint8_t reg_addr, uint8_t *data, uint16_t len)
+{
+    int err = 0;
+    for (int i = 0; i < len; ++i)
+    {
+        err = i2c_write(dev_id, reg_addr, data[i]);
+    }
+
+    return err;
 }
 
 void delay_ms(uint32_t period)
@@ -110,8 +132,8 @@ int main(void)
 
     sensor.dev_id = BME680_I2C_ADDR_SECONDARY;
     sensor.intf = BME680_I2C_INTF;
-    sensor.read = i2c_read;
-    sensor.write = i2c_write;
+    sensor.read = i2c_read_bulk;
+    sensor.write = i2c_write_bulk;
     sensor.delay_ms = delay_ms;
     /* amb_temp can be set to 25 prior to configuring the gas sensor
      * or by performing a few temperature readings without operating the gas sensor.
