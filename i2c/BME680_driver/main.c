@@ -51,6 +51,7 @@ int8_t i2c_read(uint8_t dev_id, uint8_t reg_addr, uint8_t *data)
         return -1;
     }
     *data = inbuf;
+    printf("%d", inbuf);
 
     close(i2c_file);
 
