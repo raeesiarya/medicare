@@ -111,6 +111,10 @@ int8_t i2c_write_bulk(uint8_t dev_id, uint8_t reg_addr, uint8_t *data, uint16_t 
 
 int8_t i2c_read_bulk(uint8_t dev_id, uint8_t reg_addr, uint8_t *data, uint16_t len)
 {
+    if (len > 1)
+    {
+        printf("WHY BRO?");
+    }
     printf("read bulk");
     int err = 0;
     for (int i = 0; i < len; ++i)
