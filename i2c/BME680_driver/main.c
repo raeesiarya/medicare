@@ -129,7 +129,7 @@ int8_t i2c_write_bulk(uint8_t dev_id, uint8_t reg_addr, uint8_t *data, uint16_t 
 
     /* Transfer the i2c packets to the kernel and verify it worked */
     packets.msgs = messages;
-    packets.nmsgs = len;
+    packets.nmsgs = len + 1;
     if (ioctl(i2c_file, I2C_RDWR, &packets) < 0)
     {
         perror("Unable to send data");
@@ -177,7 +177,7 @@ int8_t i2c_read_bulk(uint8_t dev_id, uint8_t reg_addr, uint8_t *data, uint16_t l
 
     /* Send the request to the kernel and get the result back */
     packets.msgs = messages;
-    packets.nmsgs = len;
+    packets.nmsgs = len + 1;
     if (ioctl(i2c_file, I2C_RDWR, &packets) < 0)
     {
         perror("Unable to send data");
