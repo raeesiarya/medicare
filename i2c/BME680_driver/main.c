@@ -152,7 +152,7 @@ int8_t i2c_read_bulk(uint8_t dev_id, uint8_t reg_addr, uint8_t *data, uint16_t l
     uint8_t outbuf;
     uint8_t *inbuf = malloc(len);
     struct i2c_rdwr_ioctl_data packets;
-    struct i2c_msg messages[len];
+    struct i2c_msg messages[len + 1];
 
     /*
      * In order to read a register, we first do a "dummy write" by writing
