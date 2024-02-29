@@ -107,7 +107,7 @@ int8_t i2c_write_bulk(uint8_t dev_id, uint8_t reg_addr, uint8_t *data, uint16_t 
     }
     unsigned char outbuf[len + 1];
     struct i2c_rdwr_ioctl_data packets;
-    struct i2c_msg messages[1];
+    struct i2c_msg messages[len + 1];
 
     messages[0].addr = dev_id;
     messages[0].flags = 0;
