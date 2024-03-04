@@ -14,6 +14,7 @@ h1 {
 
 .topBelowText {
   padding-bottom: 10vh;
+  font-size: 2.3em;
 }
 
 .headerHolder {
@@ -102,10 +103,66 @@ h1 {
   height: 100vh;
 }
 
-#Status {
+#Medikament {
   height: 100vh;
 }
 
+/*
+#Temperatur {
+  height: 100vh;
+}*/
+
 .Samarbeid {
   height: 100vh;
+}
+
+.inTemperatur {
+  display: flex;
+  justify-content: space-around;
+}
+
+.sistTemperaturHolder {
+  box-shadow: 5px 5px 10px #2FB69F;
+  border-radius: 50px;
+  width: 35vw;
+  height: 30vh;
+  padding-left: 2vw;
+}
+
+.sistTemperatur {
+  font-size: 7em;
+  text-align: left;
+  line-height: 0.01;
+  font-weight: 300;
+  color: #2FB69F;
+}
+
+.statusTemperaturHolder {
+  box-shadow: 5px 5px 10px #2FB69F;
+  border-radius: 50px;
+  width: 35vw;
+  height: 30vh;
+  padding-left: 2vw;
+}
+
+.statusTemperatur {
+  font-size: 7em;
+  text-align: left;
+  line-height: 0.0;
+  font-weight: 300;
+  color: #2FB69F;
+}
+
+.chart-container {
+  padding-top: 10vh;
+  padding-bottom: 5vh;
+}
+
+.temperaturUndertekst {
+  padding-bottom: 5vh;
+}
+
+.grafOverText {
+  font-size: 2.2em;
+  font-weight: 350;
 }
