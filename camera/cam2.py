@@ -1,6 +1,7 @@
 from gpiozero import LED, Button, Buzzer
 import cv2
 import re
+import time
 
 led = LED(19)
 sw1 = Button(21)
@@ -20,7 +21,7 @@ print("Reading QR code using Raspberry Pi camera")
 print("Press SW1 to scan.")
 
 while True:
-    if sw1Press == True:
+    if True:
         led.toggle()
         
         _, img = cap.read()
@@ -46,7 +47,7 @@ while True:
     else:
         cap.read()
         cv2.destroyAllWindows()
-    
+    time.sleep(1000)
     if cv2.waitKey(1) == ord("q"):
         break
 
