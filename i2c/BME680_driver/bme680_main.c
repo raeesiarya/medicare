@@ -265,7 +265,7 @@ int main(int argc, char *argv[])
 			write2file(outputFile, tm, data);
 
 			char query[256];
-			sprintf(query, "INSERT INTO temperatur (id, temperatur, tid, dato) VALUES (%d, %.2f, '%d-%d-%d', '%d:%d:%d')", i, data.temperature / 100.0f, tm.tm_year + 1900, tm.tm_mon + 1, tm.tm_mday, tm.tm_hour, tm.tm_min, tm.tm_sec);
+			sprintf(query, "INSERT INTO temperatur (id, temperatur, tid, dato) VALUES (%d, %.2f, '%d:%d:%d', '%d-%d-%d')", i, data.temperature / 100.0f, tm.tm_hour, tm.tm_min, tm.tm_sec, tm.tm_year + 1900, tm.tm_mon + 1, tm.tm_mday);
 			int mysqlStatus = mysql_query(conn, query);
 			if (mysqlStatus)
 			{
