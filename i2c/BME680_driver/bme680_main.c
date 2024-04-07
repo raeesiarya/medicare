@@ -30,10 +30,8 @@
 
 #define DESTZONE "TZ=Europe/Stockholm" // Our destination time zone
 
-// I2C Linux device handle
 int g_i2cFid;
 
-// open the Linux device
 void i2cOpen()
 {
 	g_i2cFid = open("/dev/i2c-1", O_RDWR);
@@ -269,6 +267,10 @@ int main(int argc, char *argv[])
 			char query[256];
 			sprintf(query, "INSERT INTO temperatur (id, temperatur, tid, dato) VALUES (%d, %.2f, '%d-%d-%d', '%d:%d:%d')", i, data.temperature / 100.0f, tm.tm_year + 1900, tm.tm_mon + 1, tm.tm_mday, tm.tm_hour, tm.tm_min, tm.tm_sec);
 			int mysqlStatus = mysql_query(conn, query);
+			if (mysqlStatus)
+			{
+				printf("mysqlstatus = %d\n", mysqlStatus);
+			}
 			i++;
 		}
 
@@ -294,3 +296,8 @@ int main(int argc, char *argv[])
 
 // gcc -o out  bme680.o bme680_main.o `mysql_config --libs`
 // gcc -c `mysql_config --cflags` bme680_main.c bme680.c
+
+// gcc -o out  bme680.c bme680_main.c `mysql_config --libs`
+
+// gcc -c  bme680_main.c bme680.c
+//  gcc -o out  bme680.o bme680_main.o $(mariadb_config --include --libs)
