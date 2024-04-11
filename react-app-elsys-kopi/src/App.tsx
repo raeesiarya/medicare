@@ -3,6 +3,7 @@
 {/*import viteLogo from '/vite.svg'*/ }
 import elsysLogo from './assets/medicare-logo.png'
 import './App.css'
+import './index.css'
 import { useState, useEffect } from 'react';
 import { Line } from 'react-chartjs-2';
 import { Chart as ChartJS, CategoryScale, LinearScale, PointElement, LineElement, Title, Tooltip, Legend } from 'chart.js';
@@ -32,30 +33,28 @@ function App() {
   const [avgTemperature, setAvgTemperature] = useState<number | null>(null);
 
   const chartData = {
-    labels: data.map((_, index) => `Min ${(index * 5 + 5)}`), // Eller en annen identifikator fra dine data
+    labels: data.map((_, index) => `Min ${(index * 5 + 5)}`),
     datasets: [
       {
         label: 'Temperatur (°C)',
-        data: data, // Anta at hver item har en 'temperatur'-egenskap
+        data: data,
         borderColor: '#2FB69F',
         backgroundColor: 'rgba(47, 182, 159, 0.5)',
       },
       {
         label: '2°C',
-        data: new Array(data.length).fill(2), // Oppretter en array med lengde lik 'data.length' og fyller den med 2
-        borderColor: '#0000FF', // Rød farge for konstant 2
+        data: new Array(data.length).fill(2),
+        borderColor: '#0000FF',
         borderWidth: 1,
-        //borderDash: [5, 5], // Lager en stiplet linje
-        fill: false, // Sørger for at området under linjen ikke fylles
+        fill: false,
         pointRadius: 0
       },
       {
         label: '6°C',
-        data: new Array(data.length).fill(6), // Oppretter en array med lengde lik 'data.length' og fyller den med 6
-        borderColor: '#FF0000', // Blå farge for konstant 6
+        data: new Array(data.length).fill(6),
+        borderColor: '#FF0000',
         borderWidth: 1,
-        //borderDash: [5, 5], // Lager en stiplet linje
-        fill: false, // Sørger for at området under linjen ikke fylles
+        fill: false,
         pointRadius: 0
       }
     ]
@@ -63,37 +62,37 @@ function App() {
 
   useEffect(() => {
 
+    // Tilkobling for å hente data1 (CSV data)
     fetch('http://localhost:3001/api/data1')
       .then(response => response.json())
       .then(data => {
-        setCsvData(data); // Oppdaterer tilstanden for CSV-data
+        setCsvData(data);
       })
       .catch(error => console.error('Det oppstod en feil ved henting av CSV-data:', error));
 
-    // Funksjon for å hente TemperaturData
+    // Funksjon for å hente TemperaturData som brukes i grafen
     const fetchTemperaturData = () => {
       fetch('http://localhost:3001/api/data2')
         .then(response => response.json())
         .then(revData => {
-          // Konverterer strengene til tall og reverserer arrayen
           const data = revData.map((str: string) => parseFloat(str)).reverse();
           setData(data);
         })
         .catch(error => console.error('Det oppstod en feil ved henting av TemperaturData:', error));
     };
 
+    // Funksjon for å hente data (gjennomsnittlig temperatur fra sist time)
     const fetchAvgTemperature = () => {
       fetch('http://localhost:3001/api/data')
         .then(response => response.json())
-        .then(avgTemperature => {
-          setAvgTemperature(avgTemperature);
-          setTemperatureStatus(avgTemperature >= 2 && avgTemperature <= 6 ? 'Ok' : 'Ikke ok');
+        .then((data: number) => {
+          setAvgTemperature(data);
+          updateTemperatureStatus(data);
         })
         .catch(error => console.error('Det oppstod en feil:', error));
     };
 
-
-
+    // Funksjon som kaller run-python (API til å sende varslingsmelding ved ikke-ønsket temperatur)
     const runPythonScript = async () => {
       try {
         const response = await fetch('http://localhost:3001/run-python');
@@ -104,39 +103,67 @@ function App() {
       }
     };
 
+    // Kjøring av funksjonene ved nettsideopplastning
     fetchTemperaturData();
     fetchAvgTemperature();
-    runPythonScript();
-    //fetchLastTemperature();
+    //runPythonScript();
 
-    // Opprett et intervall for å hente data hvert 10. sekund
+    // Kjøring av funksjonene hvert 10. sekund etter nettsideopplastning
     const interval = setInterval(() => {
       fetchTemperaturData();
       fetchAvgTemperature();
-      //fetchLastTemperature();
     }, 10000);
 
-    // Rydd opp intervall når komponenten avmonteres
     return () => clearInterval(interval);
   }, []);
 
 
+  // Funksjon som setter temperaturstatusen med hensyn på temperaturen
+  const updateTemperatureStatus = (temperature: number) => {
+    if (temperature > 6) {
+      setTemperatureStatus('For høy');
+    } else if (temperature < 2) {
+      setTemperatureStatus('For lav');
+    } else {
+      setTemperatureStatus('Ok');
+    }
+  };
 
+  // Funksjon som hjelper å setter klasser til gjennomsnittstemperaturen for å deretter fargelegge det henholdsvis
+  const getTemperatureClass = () => {
+    if (avgTemperature! > 6) {
+      return 'statusTemperatur high';
+    } else if (avgTemperature! < 2) {
+      return 'statusTemperatur low';
+    } else {
+      return 'statusTemperatur';
+    }
+  };
+
+  // Funksjon som hjelper å setter klasser til statusen til gjennomsnittstemperaturen for å deretter fargelegge det henholdsvis
+  const getTemperatureClass1 = () => {
+    if (avgTemperature! > 6) {
+      return 'statusTemperatur1 high';
+    } else if (avgTemperature! < 2) {
+      return 'statusTemperatur1 low';
+    } else {
+      return 'statusTemperatur1';
+    }
+  };
 
   return (
     <>
       <div className='headerHolder'>
         <div className='header'>
 
+
+          <a className='headerLink' href="#Temperatur">Temperatur</a>
+
           <a href="/">
             <img src={elsysLogo} className="logo" alt="ELSYS gruppe 2 logo" />
           </a>
 
-          <a className='headerLink' href="#Dashboard">Dashboard</a>
-
-          <a className='headerLink' href="#Medikament">Medikamentsortering</a>
-
-          <a className='headerLink' href="#Temperatur">Temperatur</a>
+          <a className='headerLink' href="#Samarbeid">Samarbeid</a>
 
         </div>
       </div>
@@ -147,7 +174,7 @@ function App() {
           Vi har utviklet en logistikktjeneste til helsebransjen
         </h3>
 
-        <a href="#Dashboard"><button>Se vår dashboard</button></a>
+        <a href="#Temperatur"><button>Se vår temperaturdata</button></a>
 
         <p>
           Scroll lengre ned for å finne status til hver medikament
@@ -160,55 +187,35 @@ function App() {
 
       <div className='siteHolder'>
 
-
-        <div id='Dashboard'>
-          <h2>Dashboard</h2>
-          <h3>Texttexttext</h3>
-          <p>
-            Edit <code>src/App.tsx</code> and save to test HMR
-          </p>
-          <p>
-            Edit <code>src/App.tsx</code> and save to test HMR
-          </p>
-        </div>
-
-        <div id='Medikament'>
-          <h2>Medikamentsortering</h2>
-          <h3>Texttexttext</h3>
-          <p>
-            Edit <code>src/App.tsx</code> and save to test HMR
-          </p>
-          <p>
-            Edit <code>src/App.tsx</code> and save to test HMR
-          </p>
-        </div>
-
         <div id='Temperatur'>
           <h2>Temperatur</h2>
           <h3 className='temperaturUndertekst'>Vi har automatisert temperaturinnsamling</h3>
-          {/*<p>{backendMessage}</p>*/}
           <div className='inTemperatur0'>
+
             <div className='inTemperatur'>
+              {/*Under vil gjennomsnittlig temperatur sist time og temperaturstatusen til sist time stå*/}
               <div className='sistTemperaturHolder'>
                 <h4>Gjennomsnittlig temperatur sist time:</h4>
-                <p className='sistTemperatur'>{avgTemperature?.toFixed(2)}°C</p>
+                <p className={getTemperatureClass1()}>{avgTemperature?.toFixed(2)}°C</p>
               </div>
               <div className='statusTemperaturHolder'>
                 <h4>Status:</h4>
-                <p className='statusTemperatur'>{temperatureStatus}</p>
+                <p className={getTemperatureClass()}>{temperatureStatus}</p>
               </div>
             </div>
           </div>
+
+          {/*Under er selve plottingen av den automatisk oppdaterende grafen*/}
           <div className='chart-container'>
             <p className='grafOverText'>Gjennomsnittlig temperatur sist time i 5-min intervaller</p>
             <Line data={chartData} />
           </div>
 
+          {/*Knappen som automatisk endrende CSV data lastes ned fra*/}
           <DownloadCSVButton data={csvData} />
-
         </div>
 
-        <div className='Samarbeid'>
+        <div id='Samarbeid'>
           <h2>Samarbeid</h2>
           <h3>Texttexttext</h3>
           <p>

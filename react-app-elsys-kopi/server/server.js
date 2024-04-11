@@ -41,16 +41,14 @@ app.get('/run-python', (req, res) => {
     });
 });
 
-
-
 //***********************************************************************************************************
 //***********************************************************************************************************
 //***********************************************************************************************************
 
-// API som henter ut temperaturdata fra de siste 10 minuttene 
+// API som henter ut temperaturdata fra sist time 
 
 app.get('/api/data', (req, res) => {
-    let sql = 'SELECT * FROM temperatur ORDER BY id DESC LIMIT 360'; // Juster etter behov
+    let sql = 'SELECT * FROM temperatur ORDER BY id DESC LIMIT 360';
     db.query(sql, (err, result) => {
         if (err) {
             console.error('En feil oppstod ved henting av data:', err);
@@ -60,17 +58,15 @@ app.get('/api/data', (req, res) => {
 
         const avgTemperature = result.reduce((acc, curr) => acc + (parseFloat(curr.temperatur) || 0), 0) / result.length;
 
-        //if (avgTemperature > 6 || avgTemperature < 2) {
-        //    sendSMS("+4790368159", `Advarsel: Gjennomsnittstemperaturen de siste 10 minuttene er ${avgTemperature.toFixed(2)} grader.`);
-        //}
-
         res.json(avgTemperature);
 
     });
 });
 
+// API for å hente ut en array av temperaturer som brukes i grafen
+
 app.get('/api/data2', (req, res) => {
-    let sql = 'SELECT * FROM temperatur ORDER BY id DESC LIMIT 360'; // Juster etter behov
+    let sql = 'SELECT * FROM temperatur ORDER BY id DESC LIMIT 360';
     db.query(sql, (err, result) => {
         if (err) {
             console.error('En feil oppstod ved henting av data:', err);
@@ -81,9 +77,14 @@ app.get('/api/data2', (req, res) => {
         let shortedTemperatureArray = [];
 
         for (let i = 0; i < result.length; i += 30) {
-            shortedTemperatureArray.push(result[i].temperatur)
+            var temperaturesSum = 0;
+            for (let j = i; j < i + 30; j++) {
+                temperaturesSum += parseFloat(result[j].temperatur);
+            }
+            const avgTemperature = (temperaturesSum / 30).toFixed(2);
+            const avgTemperatureString = avgTemperature.toString();
+            shortedTemperatureArray.push(avgTemperatureString)
         }
-
         res.json(shortedTemperatureArray);
     });
 });
@@ -144,7 +145,7 @@ app.get('/api/data1', (req, res) => {
             });
         }
 
-        res.json(compressedData); // Sender de komprimerte dataene som JSON
+        res.json(compressedData);
     });
 });
 
@@ -173,7 +174,9 @@ app.get('/api/lasttemperature', (req, res) => {
 
 // Start serveren
 
-const PORT = process.env.PORT || 3001;
-app.listen(PORT, () => {
-    console.log(`Server kjører på port ${PORT}`);
+const hostname = '0.0.0.0'; // Listen on all network interfaces
+const port = 3001; // Example port number, change it to your desired port
+
+app.listen(port, hostname, () => {
+    console.log(`Server kjører på http://${hostname}:${port}/`);
 });
