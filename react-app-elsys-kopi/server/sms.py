@@ -7,25 +7,21 @@ import mysql.connector
 import time
 
 db_connection = mysql.connector.connect(
-  host="localhost",  # for eksempel 'localhost' eller en IP-adresse
-  user="root",  # ditt brukernavn for databasen
-  password="***REMOVED-DB-PASSWORD***",  # ditt passord for databasen
-  database="test"  # navnet på databasen du vil koble til
+  host="localhost",
+  user="root",
+  password="***REMOVED-DB-PASSWORD***",
+  database="test"
 )
 
-# Configure HTTP basic authorization: BasicAuth
 configuration = clicksend_client.Configuration()
 configuration.username = 'aryaraeesi'
 configuration.password = '***REMOVED-CLICKSEND-KEY***'
 
 
-# create an instance of the API class
 api_instance = clicksend_client.SMSApi(clicksend_client.ApiClient(configuration))
 
 
 def sendSMS(avgTemperature):
-    print("bøg")
-    # If you want to explictly set from, add the key _from to the message.
     sms_message = SmsMessage(source="php",
                             body=f"VARSLING. Gjennomsnittstemperaturen de siste 10 minuttene har vært {round(avgTemperature,2)}°C.",
                             to="+4790368159",
@@ -34,7 +30,6 @@ def sendSMS(avgTemperature):
     sms_messages = clicksend_client.SmsMessageCollection(messages=[sms_message])
 
     try:
-        # Send sms message(s)
         api_response = api_instance.sms_send_post(sms_messages)
         print(api_response)
     except ApiException as e:
@@ -43,8 +38,7 @@ def sendSMS(avgTemperature):
 
 cursor = db_connection.cursor()
 
-# SQL-spørring for å hente de siste 100 verdiene
-select_query = "SELECT temperatur FROM temperatur ORDER BY id DESC LIMIT 3000;"
+select_query = "SELECT temperatur FROM temperatur ORDER BY id DESC LIMIT 60;"
 
 constantStart = 0
 

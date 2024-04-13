@@ -1,9 +1,8 @@
 import React from 'react';
 
-// Definerer typen for de komprimerte dataene
 interface KomprimertTemperaturData {
     date: number;
-    avgTemperatur: number; // Eller string, avhengig av dine data
+    avgTemperatur: number;
     notTempGoodTooSmall: number;
     notTempGoodTooBig: number;
     maxTemp: number;
@@ -14,7 +13,6 @@ function convertJsonToCsv(json: KomprimertTemperaturData[]): string {
     if (json.length === 0) {
         return '';
     }
-
     const headers = "Dato,Gjennomsnittstemperatur, Tid med for lav temperatur (min), Tid med for høy temperatur (min), Maks temperatur, Minimum temperatur";
     const rows = json.map(row =>
         `${row.date},${row.avgTemperatur},${row.notTempGoodTooSmall},${row.notTempGoodTooBig},${row.maxTemp},${row.minTemp}`
@@ -41,7 +39,7 @@ const DownloadCSVButton: React.FC = () => {
             document.body.appendChild(a);
             a.click();
             document.body.removeChild(a);
-            window.URL.revokeObjectURL(url); // Frigjør ressursen etter nedlastingen
+            window.URL.revokeObjectURL(url);
         } catch (error) {
             console.error('Det oppstod en feil:', error);
         }

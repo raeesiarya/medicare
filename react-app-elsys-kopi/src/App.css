@@ -101,18 +101,20 @@ h1 {
 
 #Dashboard {
   height: 100vh;
+  background-color: white;
 }
 
 #Medikament {
   height: 100vh;
+  background-color: white;
 }
 
-/*
-#Temperatur {
-  height: 100vh;
-}*/
 
-.Samarbeid {
+#Temperatur {
+  background-color: white;
+}
+
+#Samarbeid {
   height: 100vh;
 }
 
@@ -165,4 +167,48 @@ h1 {
 .grafOverText {
   font-size: 2.2em;
   font-weight: 350;
+}
+
+
+/*De forskjellige fargene til hver type temperaturtype og gjennomsnittstemperatur*/
+
+.statusTemperatur.high {
+  color: red;
+}
+
+.statusTemperatur.low {
+  color: blue;
+}
+
+.statusTemperatur {
+  color: #2FB69F;
+}
+
+
+.statusTemperatur1.high {
+  color: red;
+  font-size: 7em;
+  text-align: left;
+  line-height: 0.0;
+  font-weight: 300;
+}
+
+.statusTemperatur1.low {
+  color: blue;
+  font-size: 7em;
+  text-align: left;
+  line-height: 0.0;
+  font-weight: 300;
+}
+
+.statusTemperatur1 {
+  color: #2FB69F;
+  font-size: 7em;
+  text-align: left;
+  line-height: 0.0;
+  font-weight: 300;
+}
+
+h1 {
+  color: black;
 }
