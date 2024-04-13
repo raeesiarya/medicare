@@ -25,7 +25,7 @@
 #include <sys/types.h>
 #include <sys/stat.h>
 #include <unistd.h>
-#include <mysql/mysql.h>
+#include <mariadb/mysql.h>
 #include "bme680.h"
 
 #define DESTZONE "TZ=Europe/Stockholm" // Our destination time zone
@@ -148,6 +148,8 @@ int main(int argc, char *argv[])
 		return (0);
 	}
 
+	mysql_query(conn, "TRUNCATE temperatur");
+
 	// create lock file first
 	FILE *f = fopen("~bme680i2c.lock", "w");
 	if (f == NULL)
@@ -158,7 +160,7 @@ int main(int argc, char *argv[])
 	fprintf(f, "I2C locked by BME680 readout. \r\n");
 	fclose(f);
 
-	int delay = 100; // Delay in milliseconds between each measurement
+	int delay = 10000; // Delay in milliseconds between each measurement
 	int nMeas = 3;
 	char *outputFile = NULL;
 
@@ -245,7 +247,7 @@ int main(int argc, char *argv[])
 	int i = 0;
 	int backupCounter = 0;
 
-	while (i < nMeas && backupCounter < nMeas + 5)
+	while (1)
 	{
 
 		// Get sensor data
