@@ -30,12 +30,12 @@
 
 #define DESTZONE "TZ=Europe/Stockholm" // Our destination time zone
 
-int g_i2cFid;
+int i2c_fd;
 
 void i2cOpen()
 {
-	g_i2cFid = open("/dev/i2c-1", O_RDWR);
-	if (g_i2cFid < 0)
+	i2c_fd = open("/dev/i2c-1", O_RDWR);
+	if (i2c_fd < 0)
 	{
 		perror("i2cOpen");
 		exit(1);
@@ -45,13 +45,13 @@ void i2cOpen()
 // close the Linux device
 void i2cClose()
 {
-	close(g_i2cFid);
+	close(i2c_fd);
 }
 
 // set the I2C slave address for all subsequent I2C device transfers
 void i2cSetAddress(int address)
 {
-	if (ioctl(g_i2cFid, I2C_SLAVE, address) < 0)
+	if (ioctl(i2c_fd, I2C_SLAVE, address) < 0)
 	{
 		perror("i2cSetAddress");
 		exit(1);
@@ -60,7 +60,6 @@ void i2cSetAddress(int address)
 
 void user_delay_ms(uint32_t period)
 {
-
 	sleep(period / 1000);
 }
 
@@ -71,12 +70,12 @@ int8_t user_i2c_read(uint8_t dev_id, uint8_t reg_addr, uint8_t *reg_data, uint16
 	uint8_t reg[1];
 	reg[0] = reg_addr;
 
-	if (write(g_i2cFid, reg, 1) != 1)
+	if (write(i2c_fd, reg, 1) != 1)
 	{
 		perror("user_i2c_read_reg");
 		rslt = 1;
 	}
-	if (read(g_i2cFid, reg_data, len) != len)
+	if (read(i2c_fd, reg_data, len) != len)
 	{
 		perror("user_i2c_read_data");
 		rslt = 1;
@@ -95,7 +94,7 @@ int8_t user_i2c_write(uint8_t dev_id, uint8_t reg_addr, uint8_t *reg_data, uint1
 	for (int i = 1; i < len + 1; i++)
 		reg[i] = reg_data[i - 1];
 
-	if (write(g_i2cFid, reg, len + 1) != len + 1)
+	if (write(i2c_fd, reg, len + 1) != len + 1)
 	{
 		perror("user_i2c_write");
 		rslt = 1;
@@ -159,7 +158,7 @@ int main(int argc, char *argv[])
 	fprintf(f, "I2C locked by BME680 readout. \r\n");
 	fclose(f);
 
-	int delay = 3;
+	int delay = 100; // Delay in milliseconds between each measurement
 	int nMeas = 3;
 	char *outputFile = NULL;
 
@@ -195,49 +194,49 @@ int main(int argc, char *argv[])
 	i2cSetAddress(BME680_I2C_ADDR_SECONDARY);
 
 	// init device
-	struct bme680_dev gas_sensor;
+	struct bme680_dev temp_sensor;
 
-	gas_sensor.dev_id = BME680_I2C_ADDR_SECONDARY;
-	gas_sensor.intf = BME680_I2C_INTF;
-	gas_sensor.read = user_i2c_read;
-	gas_sensor.write = user_i2c_write;
-	gas_sensor.delay_ms = user_delay_ms;
+	temp_sensor.dev_id = BME680_I2C_ADDR_SECONDARY;
+	temp_sensor.intf = BME680_I2C_INTF;
+	temp_sensor.read = user_i2c_read;
+	temp_sensor.write = user_i2c_write;
+	temp_sensor.delay_ms = user_delay_ms;
 
 	int8_t rslt = BME680_OK;
-	rslt = bme680_init(&gas_sensor);
+	rslt = bme680_init(&temp_sensor);
 
 	uint8_t set_required_settings;
 
 	/* Set the temperature, pressure and humidity settings */
-	gas_sensor.tph_sett.os_hum = BME680_OS_2X;
-	gas_sensor.tph_sett.os_pres = BME680_OS_4X;
-	gas_sensor.tph_sett.os_temp = BME680_OS_8X;
-	gas_sensor.tph_sett.filter = BME680_FILTER_SIZE_3;
+	temp_sensor.tph_sett.os_hum = BME680_OS_2X;
+	temp_sensor.tph_sett.os_pres = BME680_OS_4X;
+	temp_sensor.tph_sett.os_temp = BME680_OS_8X;
+	temp_sensor.tph_sett.filter = BME680_FILTER_SIZE_3;
 
 	/* Set the remaining gas sensor settings and link the heating profile */
-	gas_sensor.gas_sett.run_gas = BME680_ENABLE_GAS_MEAS;
+	temp_sensor.gas_sett.run_gas = BME680_ENABLE_GAS_MEAS;
 	/* Create a ramp heat waveform in 3 steps */
-	gas_sensor.gas_sett.heatr_temp = 320; /* degree Celsius */
-	gas_sensor.gas_sett.heatr_dur = 150;  /* milliseconds */
+	temp_sensor.gas_sett.heatr_temp = 320; /* degree Celsius */
+	temp_sensor.gas_sett.heatr_dur = 150;  /* milliseconds */
 
 	/* Select the power mode */
 	/* Must be set before writing the sensor configuration */
-	gas_sensor.power_mode = BME680_FORCED_MODE;
+	temp_sensor.power_mode = BME680_FORCED_MODE;
 
 	/* Set the required sensor settings needed */
 	set_required_settings = BME680_OST_SEL | BME680_OSP_SEL | BME680_OSH_SEL | BME680_FILTER_SEL | BME680_GAS_SENSOR_SEL;
 
 	/* Set the desired sensor configuration */
-	rslt = bme680_set_sensor_settings(set_required_settings, &gas_sensor);
+	rslt = bme680_set_sensor_settings(set_required_settings, &temp_sensor);
 
 	/* Set the power mode */
-	rslt = bme680_set_sensor_mode(&gas_sensor);
+	rslt = bme680_set_sensor_mode(&temp_sensor);
 
 	/* Get the total measurement duration so as to sleep or wait till the
 	 * measurement is complete */
 	uint16_t meas_period;
-	bme680_get_profile_dur(&meas_period, &gas_sensor);
-	user_delay_ms(meas_period + delay * 1000); /* Delay till the measurement is ready */
+	bme680_get_profile_dur(&meas_period, &temp_sensor);
+	user_delay_ms(meas_period + delay); /* Delay till the measurement is ready */
 
 	struct bme680_field_data data;
 
@@ -250,13 +249,11 @@ int main(int argc, char *argv[])
 	{
 
 		// Get sensor data
-		rslt = bme680_get_sensor_data(&data, &gas_sensor);
+		rslt = bme680_get_sensor_data(&data, &temp_sensor);
 
 		// Avoid using measurements from an unstable heating setup
 		if (data.status & BME680_HEAT_STAB_MSK)
 		{
-			t = time(NULL);
-			tm = *localtime(&t);
 			printf("%d-%02d-%02d %02d:%02d:%02d ", tm.tm_year + 1900, tm.tm_mon + 1, tm.tm_mday, tm.tm_hour, tm.tm_min, tm.tm_sec);
 			printf("T: %.2f degC, P: %.2f hPa, H: %.2f %%rH", data.temperature / 100.0f,
 				   data.pressure / 100.0f, data.humidity / 1000.0f);
@@ -265,8 +262,23 @@ int main(int argc, char *argv[])
 			write2file(outputFile, tm, data);
 
 			char query[256];
-			sprintf(query, "INSERT INTO temperatur (id, temperatur, tid, dato) VALUES (%d, %.2f, '%d:%d:%d', '%d-%d-%d')", i, data.temperature / 100.0f, tm.tm_hour, tm.tm_min, tm.tm_sec, tm.tm_year + 1900, tm.tm_mon + 1, tm.tm_mday);
+			t = time(NULL);
+			tm = *localtime(&t);
+
+			sprintf(
+				query,
+				"INSERT INTO temperatur (id, temperatur, tid, dato) VALUES (%d, %.2f, '%d:%d:%d', '%d-%d-%d')",
+				i,
+				data.temperature / 100.0f,
+				tm.tm_hour,
+				tm.tm_min,
+				tm.tm_sec,
+				tm.tm_year + 1900,
+				tm.tm_mon + 1,
+				tm.tm_mday);
+
 			int mysqlStatus = mysql_query(conn, query);
+
 			if (mysqlStatus)
 			{
 				printf("mysqlstatus = %d\n", mysqlStatus);
@@ -275,10 +287,10 @@ int main(int argc, char *argv[])
 		}
 
 		// Trigger a meausurement
-		rslt = bme680_set_sensor_mode(&gas_sensor); /* Trigger a measurement */
+		rslt = bme680_set_sensor_mode(&temp_sensor); /* Trigger a measurement */
 
 		// Wait for a measurement to complete
-		user_delay_ms(meas_period + delay * 1000); /* Wait for the measurement to complete */
+		user_delay_ms(meas_period + delay); /* Wait for the measurement to complete */
 
 		backupCounter++;
 	}
