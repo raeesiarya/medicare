@@ -49,7 +49,7 @@ for i in range(BUTTON_COUNT):
 START_TIME = datetime.datetime.now()
 # LED strip configuration:
 LED_COUNT      = 10     # Number of LED pixels.
-LED_PIN        = 13      # GPIO pin connected to the pixels
+LED_PIN        = 12      # GPIO pin connected to the pixels
 #LED_PIN        = 10      # GPIO pin connected to the pixels (10 uses SPI /dev/spidev0.0).
 LED_FREQ_HZ    = 800000  # LED signal frequency in hertz (usually 800khz)
 LED_DMA        = 10      # DMA channel to use for generating a signal (try 10)
@@ -145,7 +145,7 @@ if __name__ == '__main__':
     try:
 
         while True:
-            now = datetime.datetime.now()-START_TIME
+            now = (float)(datetime.datetime.now()-START_TIME)
             next_expired = 0
             for i in range(LED_COUNT):
                 if(GPIO.input((int)(buttons[i]))): #button is released
