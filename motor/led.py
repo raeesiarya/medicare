@@ -29,8 +29,7 @@ if not args.clear:
 
 
 while True:
-    strip.setPixelColor(4, Color(255,0,0))
-    sleep(1)
-    strip.setPixelColor(2, Color(0,255,0))
-    sleep(1)
-    strip.setPixelColor(7, Color(0,0,255))
+    print("Light")
+    for i in range(LED_COUNT):
+        strip.setPixelColor(i, Color(0,255,0))
+        sleep(1)
