@@ -10,6 +10,9 @@ buttons = np.zeros(BUTTON_COUNT)
 buttons[0] = 11
 buttons[1] = 6
 
+for i in range(BUTTON_COUNT):
+    GPIO.setup(buttons[i], GPIO.IN, pull_up_down=GPIO.PUD_UP)
+
 while True:
     if(GPIO.input((int)(buttons[0]))): #button is released
         print("button is released")    
