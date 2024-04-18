@@ -38,7 +38,4 @@ if not args.clear:
 
 while True:
     print(strip.numPixels())
-    for i in range(strip.numPixels()):
-        strip.setPixelColor(i, Color(0,255,0))
-        strip.show()
-        sleep(1)
+    colorWipe(strip, Color(0,255,0))
