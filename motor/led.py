@@ -6,7 +6,7 @@ import argparse
 GPIO.setmode(GPIO.BCM)
 
 LED_COUNT      = 10     # Number of LED pixels.
-LED_PIN        = 14      # GPIO pin connected to the pixels
+LED_PIN        = 13      # GPIO pin connected to the pixels
 #LED_PIN        = 10      # GPIO pin connected to the pixels (10 uses SPI /dev/spidev0.0).
 LED_FREQ_HZ    = 800000  # LED signal frequency in hertz (usually 800khz)
 LED_DMA        = 10      # DMA channel to use for generating a signal (try 10)
