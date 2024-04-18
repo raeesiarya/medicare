@@ -7,7 +7,7 @@ GPIO.setmode(GPIO.BCM)
 BUTTON_COUNT = 10
 buttons = np.zeros(BUTTON_COUNT)
 
-buttons[0] = 11
+buttons[0] = 17
 buttons[1] = 6
 
 for i in range(BUTTON_COUNT):
