@@ -11,7 +11,7 @@ buttons[0] = 11
 buttons[1] = 6
 
 while True:
-    if(GPIO.input(buttons[0])): #button is released
+    if(GPIO.input((int)(buttons[0]))): #button is released
         print("button is released")    
     else:
         print("button is pressed")
