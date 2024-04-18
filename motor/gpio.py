@@ -7,7 +7,7 @@ from time import sleep   # Imports sleep (aka wait or pause) into the program
 import numpy as np
 import datetime
 
-GPIO.setmode(GPIO.BOARD) # Sets the pin numbering system to use the physical layout (Pin number)
+GPIO.setmode(GPIO.BCM) # Sets the pin numbering system to use the physical layout (GPIO Number)
 
 # Set up pin 11 for PWM
 GPIO.setup(8,GPIO.OUT)  # Sets up pin 8 to an output (instead of an input)
@@ -31,13 +31,13 @@ buttons[0] = 35
 buttons[1] = 6
 
 for i in range(BUTTON_COUNT):
-    GPIO.setup(buttons[i], GPIO.IN, pull_up_down=GPIO.PUD_UP)
+    GPIO.setup((int)(buttons[i]), GPIO.IN, pull_up_down=GPIO.PUD_UP)
 
 
 
 START_TIME = datetime.datetime.now()
 # LED strip configuration:
-LED_COUNT      = 6     # Number of LED pixels.
+LED_COUNT      = 10     # Number of LED pixels.
 LED_PIN        = 16      # GPIO pin connected to the pixels
 #LED_PIN        = 10      # GPIO pin connected to the pixels (10 uses SPI /dev/spidev0.0).
 LED_FREQ_HZ    = 800000  # LED signal frequency in hertz (usually 800khz)
@@ -137,7 +137,7 @@ if __name__ == '__main__':
             now = datetime.datetime.now()-START_TIME
             next_expired = 0
             for i in range(LED_COUNT):
-                if(GPIO.input(buttons)): #button is released
+                if(GPIO.input((int)(buttons[i]))): #button is released
                     strip.setPixelColor(i, Color(0,0,0))
                     continue
                 if(dates[i] > now): #Not expired
