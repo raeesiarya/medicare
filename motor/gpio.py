@@ -145,7 +145,7 @@ if __name__ == '__main__':
     try:
 
         while True:
-            now = (float)(datetime.datetime.now()-START_TIME)
+            now = (datetime.datetime.now()-START_TIME).seconds
             next_expired = 0
             for i in range(LED_COUNT):
                 if(GPIO.input((int)(buttons[i]))): #button is released
