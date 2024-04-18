@@ -7,8 +7,6 @@ from time import sleep   # Imports sleep (aka wait or pause) into the program
 import numpy as np
 import datetime
 
-GPIO.cleanup()
-
 GPIO.setmode(GPIO.BCM) # Sets the pin numbering system to use the physical layout (GPIO Number)
 
 # Set up pin 11 for PWM
