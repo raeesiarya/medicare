@@ -24,7 +24,7 @@ sleep(3)
 
 # Clean up everything
 p.stop()                 # At the end of the program, stop the PWM
-GPIO.cleanup()
+#GPIO.cleanup()
 
 BUTTON_COUNT = 10
 buttons = np.zeros(BUTTON_COUNT)
