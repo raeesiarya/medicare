@@ -27,8 +27,17 @@ GPIO.cleanup()
 BUTTON_COUNT = 10
 buttons = np.zeros(BUTTON_COUNT)
 
-buttons[0] = 35
+buttons[0] = 17
 buttons[1] = 6
+buttons[2] = 9
+buttons[3] = 10
+buttons[4] = 11
+buttons[5] = 12
+buttons[6] = 13
+buttons[7] = 14
+buttons[8] = 15
+buttons[9] = 16
+
 
 for i in range(BUTTON_COUNT):
     GPIO.setup((int)(buttons[i]), GPIO.IN)
