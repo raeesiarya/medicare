@@ -9,7 +9,7 @@ import datetime
 
 GPIO.setmode(GPIO.BCM) # Sets the pin numbering system to use the physical layout (GPIO Number)
 
-MOTOR_PIN = 12
+MOTOR_PIN = 16
 
 # Set up pin 11 for PWM
 GPIO.setup(MOTOR_PIN,GPIO.OUT)  # Sets up pin 8 to an output (instead of an input)
@@ -29,16 +29,16 @@ sleep(3)
 BUTTON_COUNT = 10
 buttons = np.zeros(BUTTON_COUNT)
 
-buttons[0] = 17
-buttons[1] = 6
-buttons[2] = 9
-buttons[3] = 10
-buttons[4] = 11
-buttons[5] = 18
-buttons[6] = 13
-buttons[7] = 14
-buttons[8] = 15
-buttons[9] = 16
+buttons[0] = 17 # Pin 11
+buttons[1] = 27 # Pin 13
+buttons[2] = 10 # Pin 19
+buttons[3] = 9 # Pin 21
+buttons[4] = 11 # Pin 23
+buttons[5] = 0 # Pin 27
+buttons[6] = 5 # Pin 29
+buttons[7] = 6 # Pin 31
+buttons[8] = 13 # Pin 33
+buttons[9] = 19 # Pin 35
 
 
 for i in range(BUTTON_COUNT):
@@ -49,7 +49,7 @@ for i in range(BUTTON_COUNT):
 START_TIME = datetime.datetime.now()
 # LED strip configuration:
 LED_COUNT      = 10     # Number of LED pixels.
-LED_PIN        = 16      # GPIO pin connected to the pixels
+LED_PIN        = 14      # GPIO pin connected to the pixels
 #LED_PIN        = 10      # GPIO pin connected to the pixels (10 uses SPI /dev/spidev0.0).
 LED_FREQ_HZ    = 800000  # LED signal frequency in hertz (usually 800khz)
 LED_DMA        = 10      # DMA channel to use for generating a signal (try 10)
