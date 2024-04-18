@@ -27,7 +27,7 @@ GPIO.cleanup()
 BUTTON_COUNT = 10
 buttons = np.zeros(BUTTON_COUNT)
 
-buttons[0] = 5
+buttons[0] = 35
 buttons[1] = 6
 
 for i in range(BUTTON_COUNT):
@@ -138,6 +138,7 @@ if __name__ == '__main__':
             next_expired = 0
             for i in range(LED_COUNT):
                 if(GPIO.input(buttons)): #button is released
+                    strip.setPixelColor(i, Color(0,0,0))
                     continue
                 if(dates[i] > now): #Not expired
                     strip.setPixelColor(i, Color(0,0,255))
