@@ -1,5 +1,6 @@
 import RPi.GPIO as GPIO  # Imports the standard Raspberry Pi GPIO library
 import time
+import numpy as np
 
 GPIO.setmode(GPIO.BOARD)
 
@@ -10,8 +11,8 @@ buttons[0] = 11
 buttons[1] = 6
 
 while True:
-	if(GPIO.input(buttons[0])): #button is released
-        	print("button is released")
-        else:
-        	print("button is pressed")
+    if(GPIO.input(buttons[0])): #button is released
+        print("button is released")    
+    else:
+        print("button is pressed")
 		
