@@ -12,19 +12,19 @@ GPIO.setmode(GPIO.BCM) # Sets the pin numbering system to use the physical layou
 MOTOR_PIN = 16
 
 # Set up pin 11 for PWM
-#GPIO.setup(MOTOR_PIN,GPIO.OUT)  # Sets up pin 8 to an output (instead of an input)
-#p = GPIO.PWM(MOTOR_PIN, 50)     # Sets up pin 8 as a PWM pin
-#p.start(0)               # Starts running PWM on the pin and sets it to 0
+GPIO.setup(MOTOR_PIN,GPIO.OUT)  # Sets up pin 8 to an output (instead of an input)
+p = GPIO.PWM(MOTOR_PIN, 50)     # Sets up pin 8 as a PWM pin
+p.start(0)               # Starts running PWM on the pin and sets it to 0
 
 # Move the servo back and forth
-#p.ChangeDutyCycle(3)     # Changes the pulse width to 3 (so moves the servo)
-#sleep(3)                 # Wait 1 second
-#p.ChangeDutyCycle(12)    # Changes the pulse width to 12 (so moves the servo)
-#sleep(3)
+p.ChangeDutyCycle(3)     # Changes the pulse width to 3 (so moves the servo)
+sleep(3)                 # Wait 1 second
+p.ChangeDutyCycle(12)    # Changes the pulse width to 12 (so moves the servo)
+sleep(3)
 
 # Clean up everything
-#p.stop()                 # At the end of the program, stop the PWM
-#GPIO.cleanup()
+p.stop()                 # At the end of the program, stop the PWM
+GPIO.cleanup()
 
 BUTTON_COUNT = 10
 buttons = np.zeros(BUTTON_COUNT)
@@ -66,8 +66,8 @@ for i in range(LED_COUNT):
     dates[i] = i*10
 
 
-#def rotate(index):
-    #p.ChangeDutyCycle(index)
+def rotate(index):
+    p.ChangeDutyCycle(index)
 
 # Define functions which animate LEDs in various ways.
 def colorWipe(strip, color, wait_ms=50):
@@ -157,8 +157,9 @@ if __name__ == '__main__':
                         next_expired = i
                 else:
                     strip.setPixelColor(i, Color(255,0,0))
-            #rotate(next_expired)
+            rotate(next_expired)
             print ('Color wipe animations.')
+            sleep(1)
 
             
 
