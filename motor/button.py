@@ -2,7 +2,7 @@ import RPi.GPIO as GPIO  # Imports the standard Raspberry Pi GPIO library
 import time
 import numpy as np
 
-GPIO.setmode(GPIO.BOARD)
+GPIO.setmode(GPIO.BCM)
 
 BUTTON_COUNT = 10
 buttons = np.zeros(BUTTON_COUNT)
