@@ -31,7 +31,7 @@ buttons[0] = 35
 buttons[1] = 6
 
 for i in range(BUTTON_COUNT):
-    GPIO.setup((int)(buttons[i]), GPIO.IN, pull_up_down=GPIO.PUD_UP)
+    GPIO.setup((int)(buttons[i]), GPIO.IN)
 
 
 
