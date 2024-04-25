@@ -162,6 +162,7 @@ if __name__ == '__main__':
                     if(dates[next_expired] > dates[i]):
                         next_expired = i
                 else:
+                    print("expired")
                     strip.setPixelColor(i, Color(255,0,0))
             rotate(next_expired, current_position)
             current_position = next_expired
