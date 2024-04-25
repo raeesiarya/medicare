@@ -44,7 +44,7 @@ buttons[9] = 19 # Pin 35
 for i in range(BUTTON_COUNT):
     GPIO.setup((int)(buttons[i]), GPIO.IN)
 
-current_position = 0
+
 
 START_TIME = datetime.datetime.now()
 # LED strip configuration:
@@ -65,7 +65,7 @@ dates = np.zeros(LED_COUNT)
 for i in range(LED_COUNT):
     dates[i] = i*10
 
-
+current_position = 0
 def rotate(index):
     p.ChangeDutyCycle(8)
     sleep(abs(current_position-index))
