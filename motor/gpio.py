@@ -51,9 +51,7 @@ for i in range(LED_COUNT):
 
 def rotate(index, current_position, p):
     print("rotate")
-    p.ChangeDutyCycle(8)
-    sleep(abs(current_position-index))
-    p.ChangeDutyCycle(0)
+    
     
 
 # Define functions which animate LEDs in various ways.
@@ -170,6 +168,9 @@ if __name__ == '__main__':
                     strip.setPixelColor(i, Color(255,0,0))
             print(next_expired)
             rotate(next_expired, current_position, p)
+            p.ChangeDutyCycle(8)
+            sleep(abs(current_position-index))
+            p.ChangeDutyCycle(0)
             current_position = next_expired
             strip.show()
             print ('Color wipe animations.')
