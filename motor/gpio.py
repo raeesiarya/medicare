@@ -65,7 +65,6 @@ dates = np.zeros(LED_COUNT)
 for i in range(LED_COUNT):
     dates[i] = i*10
 
-current_position = 0
 def rotate(index, current_position):
     print("rotate")
     p.ChangeDutyCycle(8)
