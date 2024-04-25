@@ -44,7 +44,7 @@ buttons[9] = 19 # Pin 35
 for i in range(BUTTON_COUNT):
     GPIO.setup((int)(buttons[i]), GPIO.IN)
 
-
+current_position = 0
 
 START_TIME = datetime.datetime.now()
 # LED strip configuration:
@@ -67,7 +67,11 @@ for i in range(LED_COUNT):
 
 
 def rotate(index):
-    p.ChangeDutyCycle(index)
+    p.ChangeDutyCycle(8)
+    sleep(current_position-index)
+    p.ChangeDutyCycle(0)
+    current_position = index
+    
 
 # Define functions which animate LEDs in various ways.
 def colorWipe(strip, color, wait_ms=50):
