@@ -36,9 +36,9 @@ buttons[3] = 11 # Pin 21
 buttons[4] = 0 # Pin 23
 buttons[5] = 27 # Pin 27
 buttons[6] = 5 # Pin 29
-buttons[7] = 17 # Pin 31
+buttons[7] = 19 # Pin 31
 buttons[8] = 10 # Pin 33
-buttons[9] = 19 # Pin 35
+buttons[9] = 17 # Pin 35
 
 
 for i in range(BUTTON_COUNT):
