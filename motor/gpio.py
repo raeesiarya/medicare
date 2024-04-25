@@ -66,11 +66,10 @@ for i in range(LED_COUNT):
     dates[i] = i*10
 
 current_position = 0
-def rotate(index):
+def rotate(index, current_position):
     p.ChangeDutyCycle(8)
     sleep(abs(current_position-index))
     p.ChangeDutyCycle(0)
-    current_position = index
     
 
 # Define functions which animate LEDs in various ways.
@@ -133,6 +132,7 @@ def theaterChaseRainbow(strip, wait_ms=50):
 # Main program logic follows:
 if __name__ == '__main__':
     # Process arguments
+    current_position = 0
     parser = argparse.ArgumentParser()
     parser.add_argument('-c', '--clear', action='store_true', help='clear the display on exit')
     args = parser.parse_args()
@@ -163,7 +163,8 @@ if __name__ == '__main__':
                         next_expired = i
                 else:
                     strip.setPixelColor(i, Color(255,0,0))
-            rotate(next_expired)
+            rotate(next_expired, current_position)
+            current_position = next_expired
             print ('Color wipe animations.')
             sleep(1)
 
