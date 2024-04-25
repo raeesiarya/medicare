@@ -151,7 +151,7 @@ if __name__ == '__main__':
 
         while True:
             now = (datetime.datetime.now()-START_TIME).seconds
-            next_expired = 0
+            next_expired = 6
             for i in range(LED_COUNT):
                 if(not GPIO.input((int)(buttons[i]))): #button is released
                     strip.setPixelColor(i, Color(0,0,0))
@@ -168,7 +168,6 @@ if __name__ == '__main__':
                     strip.setPixelColor(i, Color(255,0,0))
             print(next_expired)
             p.ChangeDutyCycle(10)
-            sleep(0.2)
             sleep(abs(current_position-next_expired))
             p.ChangeDutyCycle(0)
             current_position = next_expired
