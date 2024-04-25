@@ -68,7 +68,7 @@ for i in range(LED_COUNT):
 
 def rotate(index):
     p.ChangeDutyCycle(8)
-    sleep(current_position-index)
+    sleep(abs(current_position-index))
     p.ChangeDutyCycle(0)
     current_position = index
     
