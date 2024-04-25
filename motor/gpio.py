@@ -169,6 +169,7 @@ if __name__ == '__main__':
             print(next_expired)
             rotate(next_expired, current_position)
             current_position = next_expired
+            strip.show()
             print ('Color wipe animations.')
             sleep(1)
 
