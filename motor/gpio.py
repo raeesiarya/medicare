@@ -30,12 +30,12 @@ BUTTON_COUNT = 10
 buttons = np.zeros(BUTTON_COUNT)
 
 buttons[0] = 17 # Pin 11
-buttons[1] = 5 # Pin 13
+buttons[1] = 27 # Pin 13
 buttons[2] = 10 # Pin 19
 buttons[3] = 11 # Pin 21
 buttons[4] = 0 # Pin 23
 buttons[5] = 9 # Pin 27
-buttons[6] = 27 # Pin 29
+buttons[6] = 5 # Pin 29
 buttons[7] = 6 # Pin 31
 buttons[8] = 13 # Pin 33
 buttons[9] = 19 # Pin 35
