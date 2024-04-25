@@ -169,7 +169,7 @@ if __name__ == '__main__':
             print(next_expired)
             rotate(next_expired, current_position, p)
             p.ChangeDutyCycle(8)
-            sleep(abs(current_position-index))
+            sleep(abs(current_position-next_expired))
             p.ChangeDutyCycle(0)
             current_position = next_expired
             strip.show()
