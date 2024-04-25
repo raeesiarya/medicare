@@ -165,6 +165,7 @@ if __name__ == '__main__':
                 else:
                     print("expired")
                     strip.setPixelColor(i, Color(255,0,0))
+            print(next_expired)
             rotate(next_expired, current_position)
             current_position = next_expired
             print ('Color wipe animations.')
