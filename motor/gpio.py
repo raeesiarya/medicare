@@ -167,7 +167,7 @@ if __name__ == '__main__':
                     print("expired")
                     strip.setPixelColor(i, Color(255,0,0))
             print(next_expired)
-            p.ChangeDutyCycle(10)
+            p.ChangeDutyCycle(8)
             sleep(abs(current_position-next_expired))
             p.ChangeDutyCycle(0)
             current_position = next_expired
