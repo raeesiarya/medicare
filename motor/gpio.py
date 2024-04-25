@@ -158,6 +158,7 @@ if __name__ == '__main__':
                     continue
                 print("button is pressed")
                 if(dates[i] > now): #Not expired
+                    print("not expired")
                     strip.setPixelColor(i, Color(0,0,255))
                     if(dates[next_expired] > dates[i]):
                         next_expired = i
