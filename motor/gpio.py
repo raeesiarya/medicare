@@ -168,7 +168,7 @@ if __name__ == '__main__':
                     strip.setPixelColor(i, Color(255,0,0))
             print(next_expired)
             rotate(next_expired, current_position, p)
-            p.ChangeDutyCycle(8)
+            p.ChangeDutyCycle(10)
             sleep(abs(current_position-next_expired))
             p.ChangeDutyCycle(0)
             current_position = next_expired
