@@ -29,9 +29,9 @@ p.stop()                 # At the end of the program, stop the PWM
 BUTTON_COUNT = 10
 buttons = np.zeros(BUTTON_COUNT)
 
-buttons[0] = 17 # Pin 11
+buttons[0] = 13 # Pin 11
 buttons[1] = 6 # Pin 13
-buttons[2] = 13 # Pin 19
+buttons[2] = 17 # Pin 19
 buttons[3] = 11 # Pin 21
 buttons[4] = 0 # Pin 23
 buttons[5] = 27 # Pin 27
