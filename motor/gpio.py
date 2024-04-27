@@ -164,7 +164,7 @@ if __name__ == '__main__':
                     strip.setPixelColor(i, Color(255,0,0))
             print(next_expired)
             p.ChangeDutyCycle(8)
-            sleep(abs(current_position-next_expired))
+            sleep(abs(current_position-next_expired)*0.9)
             p.ChangeDutyCycle(0)
             current_position = next_expired
             strip.show()
