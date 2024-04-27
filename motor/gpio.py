@@ -165,12 +165,6 @@ if __name__ == '__main__':
                     strip.setPixelColor(i, Color(255,0,0))
             print(current_position)
             p.ChangeDutyCycle(6)
-            rotate_variable = 0
-            if(next_expired-current_position > 0):
-                rotate_variable = abs(next_expired-current_position)
-            else:
-                rotate_variable = next_expired-current_position+9
-            sleep(rotate_variable*1.06)
             p.ChangeDutyCycle(0)
             current_position = next_expired
             strip.show()
