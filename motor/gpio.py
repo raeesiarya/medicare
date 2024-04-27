@@ -170,7 +170,7 @@ if __name__ == '__main__':
                 rotate_variable = abs(next_expired-current_position)
             else:
                 rotate_variable = next_expired-current_position+9
-            sleep(abs(next_expired-current_position)*1.06)
+            sleep(rotate_variable*1.06)
             p.ChangeDutyCycle(0)
             current_position = next_expired
             strip.show()
