@@ -147,7 +147,7 @@ if __name__ == '__main__':
 
         while True:
             now = (datetime.datetime.now()-START_TIME).seconds
-            next_expired = 6
+            next_expired = 0
             for i in range(LED_COUNT):
                 if(not GPIO.input((int)(buttons[i]))): #button is released
                     strip.setPixelColor(i, Color(0,0,0))
