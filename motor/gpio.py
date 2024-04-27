@@ -157,12 +157,12 @@ if __name__ == '__main__':
                 if(dates[i] > now): #Not expired
                     print("not expired")
                     strip.setPixelColor(i, Color(0,255,0))
-                    if(dates[next_expired] > dates[i]):
+                    if(dates[next_expired] > dates[i] or (not GPIO.input((int)(buttons[next_expired])))):
                         next_expired = i
                 else:
                     print("expired")
                     strip.setPixelColor(i, Color(255,0,0))
-            print(next_expired)
+            print(current_position)
             p.ChangeDutyCycle(8)
             sleep(abs(current_position-next_expired)*0.9)
             p.ChangeDutyCycle(0)
