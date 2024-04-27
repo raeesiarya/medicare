@@ -132,6 +132,7 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('-c', '--clear', action='store_true', help='clear the display on exit')
     args = parser.parse_args()
+    next_expired = 0
 
     # Create NeoPixel object with appropriate configuration.
     strip = Adafruit_NeoPixel(LED_COUNT, LED_PIN, LED_FREQ_HZ, LED_DMA, LED_INVERT, LED_BRIGHTNESS, LED_CHANNEL)
@@ -147,7 +148,7 @@ if __name__ == '__main__':
 
         while True:
             now = (datetime.datetime.now()-START_TIME).seconds
-            next_expired = 0
+            
             for i in range(LED_COUNT):
                 if(not GPIO.input((int)(buttons[i]))): #button is released
                     strip.setPixelColor(i, Color(0,0,0))
@@ -163,7 +164,7 @@ if __name__ == '__main__':
                     print("expired")
                     strip.setPixelColor(i, Color(255,0,0))
             print(current_position)
-            p.ChangeDutyCycle(5)
+            p.ChangeDutyCycle(6)
             sleep(abs(current_position-next_expired)*0.9)
             p.ChangeDutyCycle(0)
             current_position = next_expired
