@@ -163,13 +163,16 @@ if __name__ == '__main__':
                 else:
                     print("expired")
                     strip.setPixelColor(i, Color(255,0,0))
+            rotate_variable = abs(next_expired-current_position)
+            if(next_expired < current_position):
+                rotate_variable = 10-current_position+next_expired
             print(current_position)
             p.ChangeDutyCycle(6)
-            sleep(abs(next_expired-current_position)*1.06)
+            sleep(rotate_variable*1.06)
             p.ChangeDutyCycle(0)
             current_position = next_expired
             strip.show()
-            print ('Color wipe animations.')
+            print ('Color wx`ipe animations.')
             sleep(1)
 
             
