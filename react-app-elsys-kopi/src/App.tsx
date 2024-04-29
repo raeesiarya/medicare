@@ -64,7 +64,7 @@ function App() {
   useEffect(() => {
 
     // Tilkobling for å hente data1 (CSV data)
-    fetch('http://localhost:3001/api/data1')
+    fetch('http://172.20.10.2:3001/api/data1')
       .then(response => response.json())
       .then(data => {
         setCsvData(data);
@@ -73,7 +73,7 @@ function App() {
 
     // Funksjon for å hente TemperaturData som brukes i grafen
     const fetchTemperaturData = () => {
-      fetch('http://localhost:3001/api/data2')
+      fetch('http://172.20.10.2:3001/api/data2')
         .then(response => response.json())
         .then(revData => {
           const data = revData.map((str: string) => parseFloat(str)).reverse();
@@ -84,7 +84,7 @@ function App() {
 
     // Funksjon for å hente data (gjennomsnittlig temperatur fra sist time)
     const fetchAvgTemperature = () => {
-      fetch('http://localhost:3001/api/data')
+      fetch('http://172.20.10.2:3001/api/data')
         .then(response => response.json())
         .then((data: number) => {
           setAvgTemperature(data);
@@ -96,7 +96,7 @@ function App() {
     // Funksjon som kaller run-python (API til å sende varslingsmelding ved ikke-ønsket temperatur)
     const runPythonScript = async () => {
       try {
-        const response = await fetch('http://localhost:3001/run-python');
+        const response = await fetch('http://172.20.10.2:3001/run-python');
         const data = await response.text();
         console.log(data);
       } catch (error) {

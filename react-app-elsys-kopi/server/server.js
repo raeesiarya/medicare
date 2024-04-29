@@ -11,9 +11,9 @@ const { exec } = require('child_process');
 
 // Opprett en tilkobling til databasen
 const db = mysql.createConnection({
-    host: 'localhost',
+    host: '127.0.0.1',
     user: 'root',
-    password: '***REMOVED-DB-PASSWORD***',
+    password: '',
     database: 'test'
 });
 
