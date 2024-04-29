@@ -167,13 +167,15 @@ if __name__ == '__main__':
             if(next_expired < current_position):
                 rotate_variable = 10-current_position+next_expired
             print(current_position)
-            p.ChangeDutyCycle(6)
-            sleep(rotate_variable*1.08)
-            p.ChangeDutyCycle(0)
-            current_position = next_expired
             strip.show()
+            if(now - START_TIME > 10):
+                p.ChangeDutyCycle(6)
+                sleep(rotate_variable*1.08)
+                p.ChangeDutyCycle(0)
+                current_position = next_expired
             print ('Color wx`ipe animations.')
             sleep(1)
+            
 
             
 
