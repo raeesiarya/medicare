@@ -21,10 +21,11 @@ configuration.password = '***REMOVED-CLICKSEND-KEY***'
 api_instance = clicksend_client.SMSApi(clicksend_client.ApiClient(configuration))
 
 
-def sendSMS(avgTemperature):
+def sendSMS(avgTemperature,number):
     sms_message = SmsMessage(source="php",
-                            body=f"VARSLING. Gjennomsnittstemperaturen de siste 10 minuttene har vært {round(avgTemperature,2)}°C.",
-                            to="+4790368159",
+                            body=(f"""VARSLING. Gjennomsnittstemperaturen de 
+                            siste 10 minuttene har vært {round(avgTemperature,2)}°C."""),
+                            to=number,
                             schedule=1436874701)
 
     sms_messages = clicksend_client.SmsMessageCollection(messages=[sms_message])
@@ -48,14 +49,16 @@ while True:
     avgTemperature = sum([row[0] for row in rows]) / len(rows)
     print(avgTemperature)
 
-    if avgTemperature > 6 or avgTemperature < 2:
+    if avgTemperature > 30 or avgTemperature < 20:
         if constantStart != 1:
             constantStart = 1
-            sendSMS(avgTemperature)
+            #sendSMS(avgTemperature,"+4790368159")
+            #sendSMS(avgTemperature,"+4797703674")
 
-    if constantStart == 1:
-        time.sleep(3600)
-        constantStart = 0
+        if constantStart == 1:
+            constantStart = 0
+            time.sleep(3600)
+        
 
 
 # %%

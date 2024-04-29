@@ -131,6 +131,20 @@ h1 {
   padding-left: 2vw;
 }
 
+.TEMPTEMPTEMPHOLDEEERLIVE {
+  display: flex;
+  justify-content: center;
+  padding-top: 50px;
+}
+
+.sistTemperaturHolder1 {
+  box-shadow: 5px 5px 10px #2FB69F;
+  border-radius: 50px;
+  width: 35vw;
+  height: 30vh;
+  padding-left: 2vw;
+}
+
 .sistTemperatur {
   font-size: 7em;
   text-align: left;

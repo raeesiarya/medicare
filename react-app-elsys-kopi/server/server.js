@@ -32,7 +32,7 @@ db.connect((err) => {
 // API-tilkobling til python script som sender automatiserte varslingsmeldinger til rehabiliteringsklinikken
 
 app.get('/run-python', (req, res) => {
-    exec('python3 server/sms.py', (error, stdout, stderr) => {
+    exec('python3 server/sms.py', { maxBuffer: 1024 * 1024 * 1024 }, (error, stdout, stderr) => {
         if (error) {
             console.error(`exec error: ${error}`);
             return res.status(500).send(`Server error: ${error}`);
@@ -127,10 +127,10 @@ app.get('/api/data1', (req, res) => {
             let notTempGoodTooBig = 0;
 
             for (let k = 0; k < currentInterval.length; k++) {
-                if (currentInterval[k].temperatur > 6) {
+                if (currentInterval[k].temperatur > 30) {
                     notTempGoodTooBig += 10 / 60;
                 }
-                if (currentInterval[k].temperatur < 2) {
+                if (currentInterval[k].temperatur < 20) {
                     notTempGoodTooSmall += 10 / 60;
                 }
             }

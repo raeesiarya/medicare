@@ -32,6 +32,7 @@ function App() {
   const [temperatureStatus, setTemperatureStatus] = useState<string>('');
   const [avgTemperature, setAvgTemperature] = useState<number | null>(null);
 
+
   const chartData = {
     labels: data.map((_, index) => `Min ${(index * 5 + 5)}`),
     datasets: [
@@ -42,16 +43,16 @@ function App() {
         backgroundColor: 'rgba(47, 182, 159, 0.5)',
       },
       {
-        label: '2°C',
-        data: new Array(data.length).fill(2),
+        label: '20°C',
+        data: new Array(data.length).fill(20),
         borderColor: '#0000FF',
         borderWidth: 1,
         fill: false,
         pointRadius: 0
       },
       {
-        label: '6°C',
-        data: new Array(data.length).fill(6),
+        label: '30°C',
+        data: new Array(data.length).fill(30),
         borderColor: '#FF0000',
         borderWidth: 1,
         fill: false,
@@ -120,9 +121,9 @@ function App() {
 
   // Funksjon som setter temperaturstatusen med hensyn på temperaturen
   const updateTemperatureStatus = (temperature: number) => {
-    if (temperature > 6) {
+    if (temperature > 30) {
       setTemperatureStatus('For høy');
-    } else if (temperature < 2) {
+    } else if (temperature < 20) {
       setTemperatureStatus('For lav');
     } else {
       setTemperatureStatus('Ok');
@@ -131,9 +132,9 @@ function App() {
 
   // Funksjon som hjelper å setter klasser til gjennomsnittstemperaturen for å deretter fargelegge det henholdsvis
   const getTemperatureClass = () => {
-    if (avgTemperature! > 6) {
+    if (avgTemperature! > 30) {
       return 'statusTemperatur high';
-    } else if (avgTemperature! < 2) {
+    } else if (avgTemperature! < 20) {
       return 'statusTemperatur low';
     } else {
       return 'statusTemperatur';
@@ -142,9 +143,9 @@ function App() {
 
   // Funksjon som hjelper å setter klasser til statusen til gjennomsnittstemperaturen for å deretter fargelegge det henholdsvis
   const getTemperatureClass1 = () => {
-    if (avgTemperature! > 6) {
+    if (avgTemperature! > 30) {
       return 'statusTemperatur1 high';
-    } else if (avgTemperature! < 2) {
+    } else if (avgTemperature! < 20) {
       return 'statusTemperatur1 low';
     } else {
       return 'statusTemperatur1';
