@@ -168,7 +168,7 @@ if __name__ == '__main__':
                 rotate_variable = 10-current_position+next_expired
             print(current_position)
             strip.show()
-            if(now - START_TIME.second > 10):
+            if(now > 10):
                 p.ChangeDutyCycle(6)
                 sleep(rotate_variable*1.08)
                 p.ChangeDutyCycle(0)
