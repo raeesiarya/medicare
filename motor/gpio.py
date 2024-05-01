@@ -47,7 +47,8 @@ for i in range(LED_COUNT):
 
 dates = np.zeros(LED_COUNT)
 for i in range(LED_COUNT):
-    dates[i] = i*100
+    dates[i] = 999999999999999
+dates[0] = 0
 
 def rotate(index, current_position, p):
     print("rotate")
