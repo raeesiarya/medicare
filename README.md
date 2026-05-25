@@ -1,93 +1,122 @@
-# ELSYS-Gruppe-2
+<h2 align="center">MediCare: Smart Cold Storage and Inventory for Clinical Medications</h2>
 
+<p align="center">
+  <strong>Prototype system for monitoring fridge temperature and tracking medication shelf life at St. Olav's Hospital's physical-medicine outpatient clinic, in order to reduce avoidable waste of local anesthetics.</strong>
+</p>
 
+<p align="center">
+  Elias Drøpping, Arya Raeesi, Jon Arne Lund,<br>
+  Sven Kristian Helland, Henrik Alstadhaug, Asil Zogby<br>
+  <sub><em>All authors contributed equally to this work.</em></sub>
+</p>
 
-## Getting started
+<p align="center">
+  TTT4270 Elektronisk systemdesign, prosjekt — NTNU, Spring 2024
+</p>
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+<p align="center">
+  <a href="./docs/MediCare.pdf">Project Report (PDF)</a>
+</p>
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+## Overview
 
-## Add your files
+The physical-medicine outpatient clinic at St. Olav's University Hospital stores local anesthetic (lidocaine) and cortisone in a refrigerator that must stay between **2 and 6 °C**. Today, the fridge temperature is logged by hand once a day, open-vial shelf life (usable for 3 days after opening) is written on each vial with a pen, and unopened-vial expiry dates are tracked manually by the secretaries.
 
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/ee/gitlab-basics/add-file.html#add-a-file-using-the-command-line) or push an existing Git repository with the following command:
+This manual routine is a source of avoidable waste (*svinn*) and patient risk. If the fridge door is left ajar overnight, or the unit fails after the daily check, the problem is not discovered until the next manual reading — by which point the medication may already be unsafe. Hand-written dates and mental arithmetic are easy to get wrong in a busy clinical day.
+
+MediCare is a hardware-and-software prototype that automates these three tasks so the staff no longer have to remember, write, or calculate dates by hand.
+
+## Core Idea
+
+The problem decomposes into three independent subsystems, each targeting one failure mode of the current routine:
+
+| Subsystem | What it does | Key requirements |
+| --- | --- | --- |
+| **Temperature monitoring** | Measures fridge temperature continuously, stores it in a database, shows live and historical values on a web page, and sends an SMS alert when the temperature leaves the 2–6 °C band. | E, F, G, H, I |
+| **Open-medication rack** | Starts a countdown when an opened vial is placed in its holder and shows a green/red LED indicating whether the 3-day open shelf life has expired. | B, E |
+| **Rotating rack (unopened)** | Reads the expiry date from the package QR code, rotates so the soonest-to-expire vial is always at the front, and lights an LED when the front vial has expired. | B, C, D |
+
+Together these enforce correct storage and surface expiry information automatically, removing the hand-written-date error sources described in the report.
+
+## Project Goals
+
+- Continuously verify that medication is stored within the required 2–6 °C range and alert staff immediately on deviation.
+- Persist temperature history so the clinic can document compliance and review what actually happened over time.
+- Replace hand-written open-vial dates with an automatic countdown and a clear green/red indicator.
+- Make the vial closest to expiry the easiest one to reach, so stock is used in the right order.
+- Reduce avoidable waste of expensive, short-shelf-life anesthetic without changing the staff's day-to-day workflow.
+
+## System Architecture
 
 ```
-cd existing_repo
-git remote add origin https://gitlab.stud.idi.ntnu.no/asilz/elsys-gruppe-2.git
-git branch -M main
-git push -uf origin main
+                          ┌─────────────────────┐
+  BME680 sensor  ──I2C──▶ │   Microcontroller   │ ──every 10 s──▶ MySQL database
+  (fridge temp)           └─────────────────────┘                      │
+                                                                        │
+   SMS alert  ◀──ClickSend──  sms.py  ◀──  Express API (server.js) ◀────┤
+   (out of 2–6 °C band)                          │                      │
+                                                  ▼                      │
+                                      React + Vite web page  ◀──────────┘
+                                      (live temp, graph, weekly CSV)
+
+  Open-vial rack:     button + timer  ──▶  green/red LED
+  Unopened-vial rack: camera (OpenCV QR)  ──▶  servo rotation + LED
 ```
 
-## Integrate with your tools
+| Layer | Location in repo | Stack |
+| --- | --- | --- |
+| Temperature sensing | `i2c/` | C, Bosch BME680 / BME68x driver |
+| Backend API | `react-app-elsys/server/` | Node.js, Express, MySQL |
+| SMS alerts | `react-app-elsys/server/sms.py` | Python, ClickSend |
+| Web frontend | `react-app-elsys/src/` | React, TypeScript, Vite |
+| Open-vial rack | `motor/`, `arduino/CountDown/`, `arduino/stativ/` | Python (RPi.GPIO), Arduino C++ |
+| Rotating rack | `camera/`, `motor/` | Python, OpenCV, servo (PWM) |
 
-- [ ] [Set up project integrations](https://gitlab.stud.idi.ntnu.no/asilz/elsys-gruppe-2/-/settings/integrations)
+## Data Pipeline
 
-## Collaborate with your team
+The temperature subsystem is the most fully developed and follows this flow:
 
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/ee/user/project/merge_requests/merge_when_pipeline_succeeds.html)
+1. The microcontroller reads the BME680 sensor over I2C.
+2. Readings are written to the MySQL `temperatur` table every 10 seconds.
+3. The Express server exposes the data through a small REST API:
+   - `/api/lasttemperature` — most recent reading.
+   - `/api/data` — average temperature over the last hour.
+   - `/api/data2` — down-sampled array for the live graph.
+   - `/api/data1` — weekly report: per-day average, min, max, and minutes spent out of range.
+4. The React frontend polls these endpoints, colors the displayed temperature (red/blue out of range, green in range), and offers a downloadable weekly CSV report.
+5. When the running average leaves the allowed band, `server.js` triggers `sms.py`, which sends an SMS alert to designated staff via ClickSend.
 
-## Test and Deploy
+## Why This Matters
 
-Use the built-in continuous integration in GitLab.
+Local anesthetic is expensive, has a short open shelf life, and becomes ineffective or unsafe when stored at the wrong temperature. The current paper-based routine cannot catch a fault until the next manual check, and relies on staff correctly writing and calculating dates under time pressure. Automating temperature monitoring and expiry tracking closes those gaps directly: it shortens the time-to-detection of a cold-chain failure from up to a day down to minutes, and it removes the hand-written-date error sources entirely.
 
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/index.html)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
+## Validation
 
-***
+The report (Section 5) documents verification and validation of the prototype:
 
-# Editing this README
+- **Temperature accuracy** was checked against a reference to confirm the system requirement of at most 0.5 °C deviation from the true temperature.
+- **Web page and reporting** were verified to display live values, color-code out-of-range readings, and produce the downloadable weekly report.
+- **Open-vial rack** was tested for correct countdown and green/red transition at the 3-day boundary.
+- **Rotating rack** was tested for QR expiry reading and rotating the soonest-to-expire vial to the front.
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+The temperature subsystem is the most complete. The two rack subsystems are working prototypes; user requirement **J** (full inventory control over the entire stock) was scoped out due to budget, time, and equipment constraints, with a proposed design sketched in the report's appendix.
 
-## Suggestions for a good README
+## Repository Layout
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+```
+i2c/             BME680 / BME68x temperature sensor drivers (C)
+react-app-elsys/ Web app: React + Vite frontend, Express + MySQL backend, SMS script
+camera/          OpenCV QR-code reading for the rotating rack
+motor/           Servo and LED control (Raspberry Pi GPIO)
+arduino/         Countdown timer and rack control (Arduino / PlatformIO)
+plotting/        Supporting analysis scripts
+docs/            MediCare.pdf project report
+```
 
-## Name
-Choose a self-explaining name for your project.
+## Acknowledgements
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
-
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
-
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
-
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
-
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
-
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
-
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
-
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
-
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
-
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
-
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
+We thank the staff at St. Olav's University Hospital's physical-medicine outpatient clinic — in particular Lise Marita Aune — for describing their workflow and storage routines, which formed the basis for the user requirements and the focus of this project. This work was carried out as part of the course TTT4270 Elektronisk systemdesign at NTNU.
 
 ## License
-For open source projects, say how it is licensed.
 
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+This project is licensed under the MIT License. See [LICENSE](./LICENSE) for details.

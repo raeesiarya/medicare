@@ -1,3 +1,4 @@
+require('dotenv').config();
 const express = require('express');
 const mysql = require('mysql2');
 const cors = require("cors");
@@ -11,10 +12,10 @@ const { exec } = require('child_process');
 
 // Opprett en tilkobling til databasen
 const db = mysql.createConnection({
-    host: '127.0.0.1',
-    user: 'root',
-    password: '',
-    database: 'test'
+    host: process.env.DB_HOST || '127.0.0.1',
+    user: process.env.DB_USER || 'root',
+    password: process.env.DB_PASSWORD || '',
+    database: process.env.DB_NAME || 'test'
 });
 
 // Koble til databasen
@@ -174,8 +175,8 @@ app.get('/api/lasttemperature', (req, res) => {
 
 // Start serveren
 
-const hostname = '0.0.0.0'; // Listen on all network interfaces
-const port = 3001; // Example port number, change it to your desired port
+const hostname = process.env.SERVER_HOST || '0.0.0.0'; // Listen on all network interfaces
+const port = process.env.SERVER_PORT || 3001; // Change via SERVER_PORT in .env
 
 app.listen(port, hostname, () => {
     console.log(`Server kjører på http://${hostname}:${port}/`);

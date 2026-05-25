@@ -4,18 +4,22 @@ import clicksend_client
 from clicksend_client import SmsMessage
 from clicksend_client.rest import ApiException
 import mysql.connector
+import os
 import time
+from dotenv import load_dotenv
+
+load_dotenv()
 
 db_connection = mysql.connector.connect(
-  host="localhost",
-  user="root",
-  password="***REMOVED-DB-PASSWORD***",
-  database="test"
+  host=os.getenv("DB_HOST", "localhost"),
+  user=os.getenv("DB_USER", "root"),
+  password=os.getenv("DB_PASSWORD", ""),
+  database=os.getenv("DB_NAME", "test")
 )
 
 configuration = clicksend_client.Configuration()
-configuration.username = 'aryaraeesi'
-configuration.password = '***REMOVED-CLICKSEND-KEY***'
+configuration.username = os.getenv("CLICKSEND_USERNAME")
+configuration.password = os.getenv("CLICKSEND_API_KEY")
 
 
 api_instance = clicksend_client.SMSApi(clicksend_client.ApiClient(configuration))
