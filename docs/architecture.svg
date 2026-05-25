@@ -1,0 +1,194 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif">
+  <defs>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4ec9b0"/>
+      <stop offset="1" stop-color="#2f9d8a"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7a8a87"/>
+    </marker>
+    <marker id="arrowAccent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2f9d8a"/>
+    </marker>
+    <style>
+      .node { fill: #ffffff; stroke: #d6dedb; stroke-width: 1.2; }
+      .node-accent { fill: #ecfaf6; stroke: url(#accent); stroke-width: 1.6; }
+      .title { font-size: 13px; font-weight: 600; fill: #1a2624; letter-spacing: 0.2px; }
+      .sub { font-size: 11px; fill: #6b7976; }
+      .col-title { font-size: 12px; font-weight: 700; fill: #2f9d8a; letter-spacing: 1.4px; text-transform: uppercase; }
+      .edge { fill: none; stroke: #b8c5c1; stroke-width: 1.4; }
+      .edge-accent { fill: none; stroke: #2f9d8a; stroke-width: 1.6; stroke-dasharray: 4 4; }
+      .lane { fill: #f7faf9; stroke: #e3ebe8; stroke-width: 1; }
+      .ctx { font-size: 11px; fill: #94a09d; font-style: italic; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="720" fill="#fbfdfc"/>
+
+  <!-- Lanes -->
+  <rect class="lane" x="40" y="60" width="360" height="620" rx="14"/>
+  <rect class="lane" x="420" y="60" width="360" height="620" rx="14"/>
+  <rect class="lane" x="800" y="60" width="360" height="620" rx="14"/>
+
+  <text class="col-title" x="60" y="92">Temperature monitoring</text>
+  <text class="col-title" x="440" y="92">Opened-vial rack</text>
+  <text class="col-title" x="820" y="92">Rotating unopened-vial rack</text>
+
+  <!-- Fridge context bar -->
+  <rect x="60" y="110" width="1080" height="36" rx="10" fill="#0f2926"/>
+  <text x="600" y="133" text-anchor="middle" font-size="12" font-weight="600" fill="#d6f3ec" letter-spacing="1.6">CLINIC REFRIGERATOR · 2–6 °C · St. Olavs poliklinikk</text>
+
+  <!-- ============== Column 1: Temperature ============== -->
+  <!-- BME680 -->
+  <g transform="translate(120,180)">
+    <rect class="node-accent" width="200" height="56" rx="10"/>
+    <text class="title" x="100" y="24" text-anchor="middle">BME680 sensor</text>
+    <text class="sub" x="100" y="42" text-anchor="middle">I²C · 10 s sampling</text>
+  </g>
+  <!-- Raspberry Pi -->
+  <g transform="translate(120,266)">
+    <rect class="node" width="200" height="56" rx="10"/>
+    <text class="title" x="100" y="24" text-anchor="middle">Raspberry Pi</text>
+    <text class="sub" x="100" y="42" text-anchor="middle">C client · /dev/i2c-1</text>
+  </g>
+  <!-- MySQL -->
+  <g transform="translate(120,352)">
+    <rect class="node" width="200" height="56" rx="10"/>
+    <text class="title" x="100" y="24" text-anchor="middle">MySQL</text>
+    <text class="sub" x="100" y="42" text-anchor="middle">temperatur table</text>
+  </g>
+  <!-- NodeJS -->
+  <g transform="translate(120,438)">
+    <rect class="node" width="200" height="56" rx="10"/>
+    <text class="title" x="100" y="24" text-anchor="middle">NodeJS back-end</text>
+    <text class="sub" x="100" y="42" text-anchor="middle">4 REST APIs</text>
+  </g>
+  <!-- React -->
+  <g transform="translate(60,524)">
+    <rect class="node" width="180" height="56" rx="10"/>
+    <text class="title" x="90" y="24" text-anchor="middle">React dashboard</text>
+    <text class="sub" x="90" y="42" text-anchor="middle">live graph · CSV</text>
+  </g>
+  <!-- SMS -->
+  <g transform="translate(260,524)">
+    <rect class="node" width="120" height="56" rx="10"/>
+    <text class="title" x="60" y="24" text-anchor="middle">SMS alert</text>
+    <text class="sub" x="60" y="42" text-anchor="middle">Python script</text>
+  </g>
+
+  <!-- staff -->
+  <g transform="translate(120,610)">
+    <rect class="node-accent" width="200" height="46" rx="10"/>
+    <text class="title" x="100" y="20" text-anchor="middle">Clinic staff</text>
+    <text class="sub" x="100" y="38" text-anchor="middle">monitor &amp; respond</text>
+  </g>
+
+  <!-- edges col1 -->
+  <path class="edge" d="M220 236 L220 266" marker-end="url(#arrow)"/>
+  <path class="edge" d="M220 322 L220 352" marker-end="url(#arrow)"/>
+  <path class="edge" d="M220 408 L220 438" marker-end="url(#arrow)"/>
+  <path class="edge" d="M220 494 L220 510 L150 510 L150 524" marker-end="url(#arrow)"/>
+  <path class="edge" d="M220 494 L220 510 L320 510 L320 524" marker-end="url(#arrow)"/>
+  <path class="edge-accent" d="M150 580 L150 610" marker-end="url(#arrowAccent)"/>
+  <path class="edge-accent" d="M320 580 L320 600 L260 600 L260 610" marker-end="url(#arrowAccent)"/>
+
+  <!-- ============== Column 2: Opened-vial rack ============== -->
+  <!-- Switches -->
+  <g transform="translate(440,180)">
+    <rect class="node-accent" width="150" height="56" rx="10"/>
+    <text class="title" x="75" y="24" text-anchor="middle">Zippy DF micro-</text>
+    <text class="title" x="75" y="40" text-anchor="middle">switches ×3</text>
+  </g>
+  <g transform="translate(610,180)">
+    <rect class="node" width="150" height="56" rx="10"/>
+    <text class="title" x="75" y="24" text-anchor="middle">Reset buttons</text>
+    <text class="sub" x="75" y="42" text-anchor="middle">tactile ×3</text>
+  </g>
+  <!-- ESP32 -->
+  <g transform="translate(490,290)">
+    <rect class="node" width="220" height="60" rx="10"/>
+    <text class="title" x="110" y="26" text-anchor="middle">ESP-32</text>
+    <text class="sub" x="110" y="44" text-anchor="middle">3-state FSM per slot</text>
+  </g>
+  <!-- State machine box -->
+  <g transform="translate(440,386)">
+    <rect class="node" width="320" height="90" rx="10"/>
+    <text class="title" x="160" y="24" text-anchor="middle">τ &lt; τ_max ?</text>
+    <text class="sub" x="160" y="46" text-anchor="middle">S₀ empty → S₁ counting → S₂ expired</text>
+    <text class="sub" x="160" y="64" text-anchor="middle">millis() with rollover guard</text>
+    <text class="sub" x="160" y="82" text-anchor="middle">τ_max = 3 days</text>
+  </g>
+  <!-- LEDs -->
+  <g transform="translate(490,508)">
+    <rect class="node-accent" width="220" height="64" rx="10"/>
+    <text class="title" x="110" y="26" text-anchor="middle">WS2812B LEDs</text>
+    <text class="sub" x="110" y="44" text-anchor="middle">green → blue gradient</text>
+    <text class="sub" x="110" y="60" text-anchor="middle">red on expiry</text>
+  </g>
+  <g transform="translate(500,610)">
+    <rect class="node-accent" width="200" height="46" rx="10"/>
+    <text class="title" x="100" y="20" text-anchor="middle">Clinic staff</text>
+    <text class="sub" x="100" y="38" text-anchor="middle">glance &amp; discard</text>
+  </g>
+
+  <!-- edges col2 -->
+  <path class="edge" d="M515 236 L515 270 L580 270 L580 290" marker-end="url(#arrow)"/>
+  <path class="edge" d="M685 236 L685 270 L620 270 L620 290" marker-end="url(#arrow)"/>
+  <path class="edge" d="M600 350 L600 386" marker-end="url(#arrow)"/>
+  <path class="edge" d="M600 476 L600 508" marker-end="url(#arrow)"/>
+  <path class="edge-accent" d="M600 572 L600 610" marker-end="url(#arrowAccent)"/>
+
+  <!-- ============== Column 3: Rotating rack ============== -->
+  <!-- Switches -->
+  <g transform="translate(820,180)">
+    <rect class="node-accent" width="150" height="56" rx="10"/>
+    <text class="title" x="75" y="24" text-anchor="middle">Slot switches</text>
+    <text class="sub" x="75" y="42" text-anchor="middle">presence ×12</text>
+  </g>
+  <g transform="translate(990,180)">
+    <rect class="node" width="150" height="56" rx="10"/>
+    <text class="title" x="75" y="24" text-anchor="middle">BME680</text>
+    <text class="sub" x="75" y="42" text-anchor="middle">redundant temp</text>
+  </g>
+  <!-- Pi 4 -->
+  <g transform="translate(870,290)">
+    <rect class="node" width="220" height="60" rx="10"/>
+    <text class="title" x="110" y="26" text-anchor="middle">Raspberry Pi 4</text>
+    <text class="sub" x="110" y="44" text-anchor="middle">custom perfboard interface</text>
+  </g>
+  <!-- arg min -->
+  <g transform="translate(820,386)">
+    <rect class="node" width="320" height="90" rx="10"/>
+    <text class="title" x="160" y="26" text-anchor="middle">i* = arg min { dᵢ : dᵢ &gt; now }</text>
+    <text class="sub" x="160" y="48" text-anchor="middle">expiry-sorted scheduler</text>
+    <text class="sub" x="160" y="66" text-anchor="middle">tooth-gear coupling</text>
+    <text class="sub" x="160" y="82" text-anchor="middle">no slip ring</text>
+  </g>
+  <!-- Servo + LEDs -->
+  <g transform="translate(820,508)">
+    <rect class="node-accent" width="150" height="64" rx="10"/>
+    <text class="title" x="75" y="26" text-anchor="middle">SG90 servo</text>
+    <text class="sub" x="75" y="44" text-anchor="middle">rotate i* → θ=0</text>
+  </g>
+  <g transform="translate(990,508)">
+    <rect class="node-accent" width="150" height="64" rx="10"/>
+    <text class="title" x="75" y="26" text-anchor="middle">WS2812B LEDs</text>
+    <text class="sub" x="75" y="44" text-anchor="middle">red on expired slot</text>
+  </g>
+  <g transform="translate(880,610)">
+    <rect class="node-accent" width="200" height="46" rx="10"/>
+    <text class="title" x="100" y="20" text-anchor="middle">Clinic staff</text>
+    <text class="sub" x="100" y="38" text-anchor="middle">grab front vial</text>
+  </g>
+
+  <!-- edges col3 -->
+  <path class="edge" d="M895 236 L895 270 L960 270 L960 290" marker-end="url(#arrow)"/>
+  <path class="edge" d="M1065 236 L1065 270 L1000 270 L1000 290" marker-end="url(#arrow)"/>
+  <path class="edge" d="M980 350 L980 386" marker-end="url(#arrow)"/>
+  <path class="edge" d="M980 476 L980 490 L895 490 L895 508" marker-end="url(#arrow)"/>
+  <path class="edge" d="M980 476 L980 490 L1065 490 L1065 508" marker-end="url(#arrow)"/>
+  <path class="edge-accent" d="M980 572 L980 610" marker-end="url(#arrowAccent)"/>
+
+  <!-- footer caption strip -->
+  <text class="ctx" x="600" y="700" text-anchor="middle">Three subsystems, shared physical context (the fridge), independent compute paths. Dashed edges denote staff-facing outputs.</text>
+</svg>

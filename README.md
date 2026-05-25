@@ -48,20 +48,7 @@ Together these enforce correct storage and surface expiry information automatica
 
 ## System Architecture
 
-```
-                          ┌─────────────────────┐
-  BME680 sensor  ──I2C──▶ │   Microcontroller   │ ──every 10 s──▶ MySQL database
-  (fridge temp)           └─────────────────────┘                      │
-                                                                        │
-   SMS alert  ◀──ClickSend──  sms.py  ◀──  Express API (server.js) ◀────┤
-   (out of 2–6 °C band)                          │                      │
-                                                  ▼                      │
-                                      React + Vite web page  ◀──────────┘
-                                      (live temp, graph, weekly CSV)
-
-  Open-vial rack:     button + timer  ──▶  green/red LED
-  Unopened-vial rack: camera (OpenCV QR)  ──▶  servo rotation + LED
-```
+![System architecture](docs/architecture.svg)
 
 | Layer | Location in repo | Stack |
 | --- | --- | --- |
